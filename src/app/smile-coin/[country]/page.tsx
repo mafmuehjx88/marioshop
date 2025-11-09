@@ -4,6 +4,8 @@ import type { Product } from '@/lib/types';
 import SmileCoinClientPage from '@/components/smile-coin/SmileCoinClientPage';
 import { notFound } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateStaticParams() {
   return smileCoinRegions.map((region) => ({
     country: region.id,

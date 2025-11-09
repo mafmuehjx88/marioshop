@@ -14,6 +14,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 
+export const dynamic = 'force-dynamic';
+
 export default function OrderDetailsPage() {
   const { user, loading: authLoading } = useAuth();
   const params = useParams();
@@ -50,7 +52,9 @@ export default function OrderDetailsPage() {
       }
     };
 
-    fetchOrder();
+    if(orderId) {
+      fetchOrder();
+    }
   }, [orderId, user, authLoading, router]);
 
   const handleCopy = (text: string) => {
