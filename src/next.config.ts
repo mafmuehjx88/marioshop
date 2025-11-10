@@ -37,7 +37,6 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // output: 'export', // This line is removed to enable dynamic server-side rendering
 };
 
 export default nextConfig;

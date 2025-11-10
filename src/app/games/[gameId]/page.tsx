@@ -3,8 +3,6 @@ import type { Game, Product } from '@/lib/types';
 import GameClientPage from '@/components/game/GameClientPage';
 import { notFound } from 'next/navigation';
 
-export const dynamic = 'force-dynamic';
-
 export async function generateStaticParams() {
   return games.map((game) => ({
     gameId: game.id,
