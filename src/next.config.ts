@@ -37,9 +37,8 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // This line is intentionally removed to enable server-side rendering for dynamic routes.
-  // output: 'export', 
+  // Re-enable static export for Capacitor build
+  output: 'export', 
 };
 
 export default nextConfig;
-
