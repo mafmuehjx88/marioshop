@@ -37,8 +37,8 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // The 'output: export' configuration has been removed to enable server-side rendering
-  // and fix deployment errors on Vercel related to dynamic routes.
+  // Configure static export for Firebase Hosting
+  output: 'export',
 };
 
 export default nextConfig;
