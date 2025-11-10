@@ -17,10 +17,17 @@ const firebaseConfig: FirebaseOptions = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-TH3MXQ0HDM"
 };
 
-// Use `experimentalForceLongPolling: true` to avoid connection issues in some environments (like Next.js middleware).
+// Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+
+// Initialize Firestore with long polling to prevent connection issues.
+// In some environments (like the Next.js dev server), the default connection
+// can time out. Long polling is a more reliable alternative.
+const db = initializeFirestore(app, {
+  experimentalForceLongPolling: true,
+});
+
 const auth = getAuth(app);
-const db = getFirestore(app);
 const storage = getStorage(app);
 
 export { app, auth, db, storage };
