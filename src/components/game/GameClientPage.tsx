@@ -398,8 +398,22 @@ Order Time: ${new Date().toLocaleString('en-US', {
             />
         );
       case 'hok':
-        // This will now render the 'Coming Soon' message as products are empty.
-        return null;
+        return (
+          <>
+            <ProductGrid
+                title="Passes"
+                products={productGroups['pass'] || []}
+                onProductClick={handleProductClick}
+                gridCols="grid-cols-3"
+            />
+            <ProductGrid
+                title="Tokens"
+                products={productGroups['tokens'] || []}
+                onProductClick={handleProductClick}
+                gridCols="grid-cols-3"
+            />
+          </>
+        );
       case 'telegram':
          return (
           <>
