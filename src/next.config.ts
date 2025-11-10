@@ -12,33 +12,32 @@ const nextConfig: NextConfig = {
     unoptimized: true,
     remotePatterns: [
       {
-        protocol: 'https' as const,
+        protocol: 'https',
         hostname: 'placehold.co',
         port: '',
         pathname: '/**',
       },
       {
-        protocol: 'https' as const,
+        protocol: 'https',
         hostname: 'images.unsplash.com',
         port: '',
         pathname: '/**',
       },
       {
-        protocol: 'https' as const,
+        protocol: 'https',
         hostname: 'picsum.photos',
         port: '',
         pathname: '/**',
       },
       {
-        protocol: 'https' as const,
+        protocol: 'https',
         hostname: 'i.ibb.co',
         port: '',
         pathname: '/**',
       }
     ],
   },
-  // Re-enable static export for Capacitor build
-  output: 'export', 
+  // output: 'export', // This line is removed to enable dynamic server-side rendering
 };
 
 export default nextConfig;
