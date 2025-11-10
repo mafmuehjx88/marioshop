@@ -14,7 +14,6 @@ import {
     ShoppingBag, 
     Wallet, 
     CheckCheck,
-    Smile
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -61,12 +60,6 @@ const adminNavItems = [
         href: "/admin/send-notification",
         icon: BellRing,
         description: "Send a direct notification to a specific user."
-    },
-    {
-        title: "Smile Codes",
-        href: "/admin/smile-codes",
-        icon: Smile,
-        description: "Manage Smile.One codes for the store."
     }
 ];
 

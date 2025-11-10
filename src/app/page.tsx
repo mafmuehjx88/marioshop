@@ -20,7 +20,7 @@ export default function Home() {
 
   // Start with games, excluding ones that will be handled specially
   const displayGames: (Game | { id: string, name: string, image: string })[] = [
-    ...allGames.filter(g => g.id !== 'telegram' && g.id !== 'tiktok' && g.id !== 'hok' && g.id !== 'smile-coin')
+    ...allGames.filter(g => g.id !== 'telegram' && g.id !== 'tiktok')
   ];
 
   // Add the generic "Digital Product" card
@@ -28,14 +28,6 @@ export default function Home() {
   
   // Add the "Game Account" card
   displayGames.push({ id: 'game-account', name: 'Game Account', image: 'https://i.ibb.co/cXSttfXb/accountl.png' });
-
-  // Add smile coin game only if user is admin.
-  if (isAdmin) {
-    const smileCoinGame = allGames.find(g => g.id === 'smile-coin');
-    if (smileCoinGame) {
-      displayGames.push(smileCoinGame);
-    }
-  }
   
 
   return (

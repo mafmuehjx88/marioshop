@@ -6,7 +6,6 @@ export interface UserProfile {
   username: string;
   email: string;
   walletBalance: number;
-  smileCoinBalance: number; // New balance for Smile Coins
   createdAt: Timestamp | FieldValue;
 }
 
@@ -27,7 +26,6 @@ export interface Product {
   category: string;
   price: number;
   image: string; // This is now a direct URL
-  country?: 'brazil' | 'philippines';
 }
 
 export interface Order {
@@ -46,7 +44,6 @@ export interface Order {
     status: 'Pending' | 'Completed' | 'Failed';
     createdAt: Timestamp;
     type?: 'Purchase' | 'Top-up';
-    smileCode?: string; // To store the redeemed code
 }
 
 export interface Notification {

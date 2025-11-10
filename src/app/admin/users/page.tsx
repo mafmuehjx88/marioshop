@@ -102,7 +102,6 @@ export default function AdminUsersPage() {
               <TableHead className="px-3 py-2">Username</TableHead>
               <TableHead className="px-3 py-2">Email</TableHead>
               <TableHead className="text-right px-3 py-2">Wallet</TableHead>
-              <TableHead className="text-right px-3 py-2">Smile Coin</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -112,9 +111,6 @@ export default function AdminUsersPage() {
                 <TableCell className="p-3 text-muted-foreground text-xs">{user.email}</TableCell>
                 <TableCell className="p-3 text-right font-semibold text-primary">
                     {user.walletBalance.toFixed(2)}
-                </TableCell>
-                <TableCell className="p-3 text-right font-semibold text-yellow-400">
-                    {(user.smileCoinBalance ?? 0).toLocaleString()}
                 </TableCell>
               </TableRow>
             ))}

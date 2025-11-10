@@ -27,43 +27,18 @@ interface UserTopUpRowProps {
   user: UserProfile;
 }
 
-type TopUpTarget = 'main' | 'smileCoin';
 type ActionType = 'add' | 'deduct';
-
-const SMILE_COIN_PASSWORD = '580697';
 
 export default function UserTopUpRow({ user }: UserTopUpRowProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [isPasswordDialogOpen, setIsPasswordDialogOpen] = useState(false);
-  const [passwordInput, setPasswordInput] = useState('');
   const [amount, setAmount] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
-  const [topUpTarget, setTopUpTarget] = useState<TopUpTarget>('main');
   const [actionType, setActionType] = useState<ActionType>('add');
   const { toast } = useToast();
 
-  const handleOpenDialog = (target: TopUpTarget, action: ActionType) => {
-    setTopUpTarget(target);
+  const handleOpenDialog = (action: ActionType) => {
     setActionType(action);
-    if (target === 'smileCoin') {
-      setIsPasswordDialogOpen(true);
-    } else {
-      setIsDialogOpen(true);
-    }
-  };
-
-  const handlePasswordConfirm = () => {
-    if (passwordInput === SMILE_COIN_PASSWORD) {
-      setPasswordInput('');
-      setIsPasswordDialogOpen(false);
-      setIsDialogOpen(true);
-    } else {
-      toast({
-        title: 'Incorrect Password',
-        description: 'The password you entered is incorrect.',
-        variant: 'destructive',
-      });
-    }
+    setIsDialogOpen(true);
   };
 
   const handleConfirm = async () => {
@@ -79,7 +54,7 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
 
     setIsUpdating(true);
     const userDocRef = doc(db, 'users', user.uid);
-    const fieldToUpdate = topUpTarget === 'main' ? 'walletBalance' : 'smileCoinBalance';
+    const fieldToUpdate = 'walletBalance';
     const finalAmount = actionType === 'add' ? adjustmentAmount : -adjustmentAmount;
 
     try {
@@ -89,7 +64,7 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
 
       toast({
         title: 'Success!',
-        description: `${actionType === 'add' ? 'Added' : 'Deducted'} ${adjustmentAmount.toLocaleString()} ${topUpTarget === 'main' ? 'Ks' : 'Coins'} ${actionType === 'add' ? 'to' : 'from'} ${user.username}'s balance.`,
+        description: `${actionType === 'add' ? 'Added' : 'Deducted'} ${adjustmentAmount.toLocaleString()} Ks ${actionType === 'add' ? 'to' : 'from'} ${user.username}'s balance.`,
       });
       setIsDialogOpen(false);
       setAmount('');
@@ -113,18 +88,16 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
     }
   };
 
-  const currentBalance = topUpTarget === 'main' ? user.walletBalance : (user.smileCoinBalance ?? 0);
+  const currentBalance = user.walletBalance;
   
   const getDialogTitle = () => {
     const actionText = actionType === 'add' ? 'Top Up' : 'Deduct from';
-    const targetText = topUpTarget === 'main' ? 'Wallet' : 'Smile Coins';
-    return `${actionText} ${targetText} for ${user.username}`;
+    return `${actionText} Wallet for ${user.username}`;
   };
 
   const getDialogDescription = () => {
     const actionText = actionType === 'add' ? 'Add funds to' : 'Deduct funds from';
-    const targetText = topUpTarget === 'main' ? "this user's main wallet" : "this user's Smile Coin balance";
-    return `${actionText} ${targetText}. The change is immediate.`;
+    return `${actionText} this user's main wallet. The change is immediate.`;
   }
   
   const getLabelText = () => `Amount to ${actionType === 'add' ? 'Add' : 'Deduct'}`;
@@ -141,55 +114,18 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
                 <p className="text-sm font-medium text-primary">
                   {user.walletBalance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} Ks
                 </p>
-                <p className="text-sm font-medium text-yellow-400">
-                  {(user.smileCoinBalance ?? 0).toLocaleString()} Coins
-                </p>
             </div>
          </div>
          <div className="mt-3">
             <div className="space-y-1">
                 <p className="text-xs font-bold text-center text-muted-foreground">Main Wallet</p>
                 <div className="grid grid-cols-2 gap-1">
-                    <Button size="sm" className="h-8" onClick={() => handleOpenDialog('main', 'add')}>Top Up</Button>
-                    <Button size="sm" className="h-8" variant="destructive" onClick={() => handleOpenDialog('main', 'deduct')}>Deduct</Button>
+                    <Button size="sm" className="h-8" onClick={() => handleOpenDialog('add')}>Top Up</Button>
+                    <Button size="sm" className="h-8" variant="destructive" onClick={() => handleOpenDialog('deduct')}>Deduct</Button>
                 </div>
             </div>
          </div>
       </Card>
-
-      {/* Password Dialog for Smile Coin Action */}
-      <Dialog open={isPasswordDialogOpen} onOpenChange={setIsPasswordDialogOpen}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>Enter Password</DialogTitle>
-            <DialogDescription>
-              A password is required to adjust Smile Coins.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-2 py-4">
-            <Label htmlFor="password">Admin Password</Label>
-            <Input
-              id="password"
-              type="password"
-              value={passwordInput}
-              onChange={(e) => setPasswordInput(e.target.value)}
-              placeholder="••••••"
-              onKeyUp={(e) => e.key === 'Enter' && handlePasswordConfirm()}
-            />
-          </div>
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setIsPasswordDialogOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button onClick={handlePasswordConfirm}>
-              Confirm
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
       
       {/* Main Action Dialog (Top Up / Deduct) */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -203,7 +139,7 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
           <div className="space-y-4 py-4">
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Current Balance</p>
-              <p className="text-2xl font-bold">{currentBalance.toLocaleString()}</p>
+              <p className="text-2xl font-bold">{currentBalance.toLocaleString()} Ks</p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="amount">{getLabelText()}</Label>
