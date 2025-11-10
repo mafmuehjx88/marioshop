@@ -54,7 +54,7 @@ export const products: Product[] = [
   { id: 'pubg-3600uc', gameId: 'pubg', name: '3,600 UC', category: 'UC', price: 202000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
   { id: 'pubg-8100uc', gameId: 'pubg', name: '8100 UC', category: 'UC', price: 399000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
 
-  // HOK - New products with new images
+  // HOK - New products with new images - CORRECTED
   { id: 'hok-weekly-pass', gameId: 'hok', name: 'Weekly Pass', category: 'pass', price: 4800, image: 'https://i.ibb.co/N6wPd81/01-JR7-VH6-HGQ5-D2-AAXKQHRW5-AXJ.jpg' },
   { id: 'hok-16', gameId: 'hok', name: '16 Tokens', category: 'tokens', price: 830, image: 'https://i.ibb.co/hN6Hxv5/01-JR7-VVWA8-RDNQXEXRANPWAXQ8.jpg' },
   { id: 'hok-80', gameId: 'hok', name: '80 Tokens', category: 'tokens', price: 4150, image: 'https://i.ibb.co/hN6Hxv5/01-JR7-VVWA8-RDNQXEXRANPWAXQ8.jpg' },
