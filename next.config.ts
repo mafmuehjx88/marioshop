@@ -37,7 +37,8 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // The 'output: export' line is removed to allow server-side rendering on Netlify
+  // Re-enable static export for Capacitor build
+  output: 'export', 
 };
 
 export default nextConfig;
