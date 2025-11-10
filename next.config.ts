@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // Configure static export for Firebase Hosting
+  // Re-enable static export for Firebase Hosting AND Netlify Drop
   output: 'export',
 };
 
