@@ -1,5 +1,5 @@
 
-import type { Game, Product } from './types';
+import type { Game, Product, PlaceholderImage } from './types';
 
 export const games: Game[] = [
   { id: 'mlbb', name: 'MLBB', image: 'https://i.ibb.co/R47v6TDX/8255033248d018b6c5f3d460b2deec16.jpg', bannerImage: 'https://i.ibb.co/NnNMr8gq/New-Project-85-E9-F449-A.png', needsServerId: true, needsUserIdentifier: true, userIdentifierLabel: 'User ID' },
@@ -47,22 +47,22 @@ export const products: Product[] = [
   { id: 'pubg-120uc', gameId: 'pubg', name: '120 UC', category: 'UC', price: 7900, image: 'https://i.ibb.co/tTF4140T/60-PUBG-UC.png' },
   { id: 'pubg-180uc', gameId: 'pubg', name: '180 UC', category: 'UC', price: 11850, image: 'https://i.ibb.co/fGCFFh5y/325-PUBG-UC.png' },
   { id: 'pubg-300uc', gameId: 'pubg', name: '300 UC', category: 'UC', price: 19750, image: 'https://i.ibb.co/fGCFFh5y/325-PUBG-UC.png' },
-  { id: 'pubg-360uc', gameId: 'pubg', name: '360 UC', category: 'UC', price: 23700, image: 'https://iibb.co/fGCFFh5y/325-PUBG-UC.png' },
+  { id: 'pubg-360uc', gameId: 'pubg', name: '360 UC', category: 'UC', price: 23700, image: 'https://i.ibb.co/fGCFFh5y/325-PUBG-UC.png' },
   { id: 'pubg-480uc', gameId: 'pubg', name: '480 UC', category: 'UC', price: 31600, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-660uc', gameId: 'pubg', name: '660 UC', category: 'UC', price: 40000, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-1800uc', gameId: 'pubg', name: '1800 UC', category: 'UC', price: 101000, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
   { id: 'pubg-3600uc', gameId: 'pubg', name: '3,600 UC', category: 'UC', price: 202000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
   { id: 'pubg-8100uc', gameId: 'pubg', name: '8100 UC', category: 'UC', price: 399000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
 
-  // HOK - New products
-  { id: 'hok-weekly-pass', gameId: 'hok', name: 'Weekly Pass', category: 'pass', price: 4800, image: 'https://i.ibb.co/5hhj4bcP/01-JZ3-M7-A0-RHE0-XQTQKQX1-FXRJ5.jpg' },
-  { id: 'hok-16', gameId: 'hok', name: '16 Tokens', category: 'tokens', price: 830, image: 'https://i.ibb.co/5hhj4bcP/01-JZ3-M7-A0-RHE0-XQTQKQX1-FXRJ5.jpg' },
-  { id: 'hok-80', gameId: 'hok', name: '80 Tokens', category: 'tokens', price: 4150, image: 'https://i.ibb.co/5hhj4bcP/01-JZ3-M7-A0-RHE0-XQTQKQX1-FXRJ5.jpg' },
-  { id: 'hok-240', gameId: 'hok', name: '240 Tokens', category: 'tokens', price: 12450, image: 'https://i.ibb.co/5hhj4bcP/01-JZ3-M7-A0-RHE0-XQTQKQX1-FXRJ5.jpg' },
-  { id: 'hok-400', gameId: 'hok', name: '400 Tokens', category: 'tokens', price: 20750, image: 'https://i.ibb.co/5hhj4bcP/01-JZ3-M7-A0-RHE0-XQTQKQX1-FXRJ5.jpg' },
-  { id: 'hok-560', gameId: 'hok', name: '560 Tokens', category: 'tokens', price: 29050, image: 'https://i.ibb.co/5hhj4bcP/01-JZ3-M7-A0-RHE0-XQTQKQX1-FXRJ5.jpg' },
-  { id: 'hok-830', gameId: 'hok', name: '830 Tokens', category: 'tokens', price: 41500, image: 'https://i.ibb.co/5hhj4bcP/01-JZ3-M7-A0-RHE0-XQTQKQX1-FXRJ5.jpg' },
-  { id: 'hok-1245', gameId: 'hok', name: '1245 Tokens', category: 'tokens', price: 62250, image: 'https://i.ibb.co/5hhj4bcP/01-JZ3-M7-A0-RHE0-XQTQKQX1-FXRJ5.jpg' },
+  // HOK - New products with new images
+  { id: 'hok-weekly-pass', gameId: 'hok', name: 'Weekly Pass', category: 'pass', price: 4800, image: 'https://i.ibb.co/N6wPd81/01-JR7-VH6-HGQ5-D2-AAXKQHRW5-AXJ.jpg' },
+  { id: 'hok-16', gameId: 'hok', name: '16 Tokens', category: 'tokens', price: 830, image: 'https://i.ibb.co/hN6Hxv5/01-JR7-VVWA8-RDNQXEXRANPWAXQ8.jpg' },
+  { id: 'hok-80', gameId: 'hok', name: '80 Tokens', category: 'tokens', price: 4150, image: 'https://i.ibb.co/hN6Hxv5/01-JR7-VVWA8-RDNQXEXRANPWAXQ8.jpg' },
+  { id: 'hok-240', gameId: 'hok', name: '240 Tokens', category: 'tokens', price: 12450, image: 'https://i.ibb.co/hN6Hxv5/01-JR7-VVWA8-RDNQXEXRANPWAXQ8.jpg' },
+  { id: 'hok-400', gameId: 'hok', name: '400 Tokens', category: 'tokens', price: 20750, image: 'https://i.ibb.co/dwpNDvj/01-JR7-W160-FQMJ9-XWWQ21-BFVXVX.jpg' },
+  { id: 'hok-560', gameId: 'hok', name: '560 Tokens', category: 'tokens', price: 29050, image: 'https://i.ibb.co/dwpNDvj/01-JR7-W160-FQMJ9-XWWQ21-BFVXVX.jpg' },
+  { id: 'hok-830', gameId: 'hok', name: '830 Tokens', category: 'tokens', price: 41500, image: 'https://i.ibb.co/dwpNDvj/01-JR7-W160-FQMJ9-XWWQ21-BFVXVX.jpg' },
+  { id: 'hok-1245', gameId: 'hok', name: '1245 Tokens', category: 'tokens', price: 62250, image: 'https://i.ibb.co/dwpNDvj/01-JR7-W160-FQMJ9-XWWQ21-BFVXVX.jpg' },
 
   // Telegram
   { id: 'telegram-premium-1y', gameId: 'telegram', name: 'Premium 1 Yrs', category: 'Premium', price: 118500, image: 'https://i.ibb.co/fVKbf2Bw/01-JZ3-RJE7-RGAM58-RVVTY8-GVBFW.jpg'},
@@ -99,7 +99,12 @@ export const products: Product[] = [
   { id: 'tiktok-promote-3', gameId: 'tiktok', name: 'Promote View(3$)', category: 'Promote', price: 20700, image: 'https://i.ibb.co/R4ZNmZ0N/01-JZ3-RW989-ZE3-EXHZVG7-BVQJ8-Z.png' },
 ];
 
-export const staticImages = {
+
+interface StaticImages {
+  [key: string]: PlaceholderImage;
+}
+
+export const staticImages: StaticImages = {
     'banner': {
         imageUrl: `https://i.ibb.co/rGbVtRFm/IMG-20251101-154555-872.jpg`,
         description: `Banner for the app`,
