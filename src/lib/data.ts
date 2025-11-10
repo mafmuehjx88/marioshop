@@ -43,17 +43,17 @@ export const products: Product[] = [
   { id: 'dm-4200', gameId: 'mlbb', name: '4,200 💎', category: 'diamonds', price: 244480, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
 
 
-  // PUBG Mobile
+  // PUBG Mobile - Updated Prices
   { id: 'pubg-60uc', gameId: 'pubg', name: '60 UC', category: 'UC', price: 3950, image: 'https://i.ibb.co/tTF4140T/60-PUBG-UC.png' },
   { id: 'pubg-120uc', gameId: 'pubg', name: '120 UC', category: 'UC', price: 7900, image: 'https://i.ibb.co/tTF4140T/60-PUBG-UC.png' },
   { id: 'pubg-180uc', gameId: 'pubg', name: '180 UC', category: 'UC', price: 11850, image: 'https://i.ibb.co/fGCFFh5y/325-PUBG-UC.png' },
   { id: 'pubg-300uc', gameId: 'pubg', name: '300 UC', category: 'UC', price: 19750, image: 'https://i.ibb.co/fGCFFh5y/325-PUBG-UC.png' },
   { id: 'pubg-360uc', gameId: 'pubg', name: '360 UC', category: 'UC', price: 23700, image: 'https://iibb.co/fGCFFh5y/325-PUBG-UC.png' },
   { id: 'pubg-480uc', gameId: 'pubg', name: '480 UC', category: 'UC', price: 31600, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
-  { id: 'pubg-660uc', gameId: 'pubg', name: '660 UC', category: 'UC', price: 43450, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
-  { id: 'pubg-1800uc', gameId: 'pubg', name: '1800 UC', category: 'UC', price: 118500, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
-  { id: 'pubg-3850uc', gameId: 'pubg', name: '3850 UC', category: 'UC', price: 252800, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
-  { id: 'pubg-8100uc', gameId: 'pubg', name: '8100 UC', category: 'UC', price: 533250, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
+  { id: 'pubg-660uc', gameId: 'pubg', name: '660 UC', category: 'UC', price: 40000, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
+  { id: 'pubg-1800uc', gameId: 'pubg', name: '1800 UC', category: 'UC', price: 101000, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
+  { id: 'pubg-3600uc', gameId: 'pubg', name: '3600 UC', category: 'UC', price: 202000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
+  { id: 'pubg-8100uc', gameId: 'pubg', name: '8100 UC', category: 'UC', price: 399000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
 
   // HOK - No products yet
 
