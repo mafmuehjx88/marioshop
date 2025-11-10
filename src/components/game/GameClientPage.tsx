@@ -510,7 +510,7 @@ Order Time: ${new Date().toLocaleString('en-US', {
 
   return (
     <div className="space-y-6">
-      {(game.bannerImage || game.image) && (
+      {(game.bannerImage || game.image) && game.id !== 'hok' && (
         <img
           src={game.bannerImage || game.image}
           alt={game.name}
