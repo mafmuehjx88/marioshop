@@ -39,13 +39,12 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
                 height={100}
                 loading="eager" // Force immediate loading
                 className={cn(
-                  "w-full object-cover",
-                  isPassProduct ? "rounded-full" : "rounded-md"
+                  "w-full object-cover rounded-md"
                 )}
               />
         )}
         
-        <div className={cn("flex h-12 flex-col items-center justify-center gap-1 pt-2", isPassProduct && "pt-2")}>
+        <div className={cn("flex h-12 flex-col items-center justify-center gap-1 pt-2")}>
             <p className="text-center text-[11px] font-semibold leading-tight text-black flex items-center h-full whitespace-pre-wrap">
               {product.name}
             </p>
