@@ -4,11 +4,11 @@
 import { z } from "zod";
 
 export async function sendTelegramNotification(message: string) {
-  const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "7896614937:AAGixVOYkaS7wjDkD4TQJpKlFc2O_GdAENI";
-  const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || "-1003118744576";
+  const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+  const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
   
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    console.error("Telegram Bot Token or Chat ID is not configured.");
+    console.error("Telegram Bot Token or Chat ID is not configured in Environment Variables.");
     return;
   }
 
@@ -38,12 +38,12 @@ export async function sendTelegramNotification(message: string) {
 
 // This function now accepts a base64 encoded image string.
 export async function sendTopUpTelegramNotification({ caption, photoBase64 }: { caption: string, photoBase64: string }) {
-    const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "7896614937:AAGixVOYkaS7wjDkD4TQJpKlFc2O_GdAENI";
-    const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || "-1003118744576";
+    const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+    const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
     if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-        console.error("Telegram Bot Token or Chat ID is not configured.");
-        throw new Error("Server configuration error.");
+        console.error("Telegram Bot Token or Chat ID is not configured in Environment Variables.");
+        throw new Error("Server configuration error for Telegram.");
     }
     
     // Convert base64 to a Buffer
