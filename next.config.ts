@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+  // Re-enable static export for Capacitor build
+  output: 'export', 
 };
 
 export default nextConfig;
