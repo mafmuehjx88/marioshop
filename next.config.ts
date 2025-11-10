@@ -37,8 +37,8 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // Re-enable static export for Capacitor build
-  output: 'export', 
+  // The 'output: export' configuration has been removed to enable server-side rendering
+  // and fix deployment errors on Vercel related to dynamic routes.
 };
 
 export default nextConfig;
