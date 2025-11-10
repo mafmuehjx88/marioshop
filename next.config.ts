@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https' as const,
+        protocol: 'https_as_const',
         hostname: 'picsum.photos',
         port: '',
         pathname: '/**',
@@ -37,8 +37,7 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // Re-enable static export for Firebase Hosting AND Netlify Drop
-  output: 'export',
+  // The 'output: export' line is removed to allow server-side rendering on Netlify
 };
 
 export default nextConfig;
