@@ -363,6 +363,7 @@ Order Time: ${new Date().toLocaleString('en-US', {
 
     switch (game.id) {
       case 'mlbb':
+      case 'magic-chess':
         return (
           <>
             <ProductGrid

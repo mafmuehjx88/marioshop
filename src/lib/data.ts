@@ -43,15 +43,9 @@ export const products: Product[] = [
 
 
   // PUBG Mobile - Updated Prices
-  { id: 'pubg-60uc', gameId: 'pubg', name: '60 UC', category: 'UC', price: 3950, image: 'https://i.ibb.co/tTF4140T/60-PUBG-UC.png' },
-  { id: 'pubg-120uc', gameId: 'pubg', name: '120 UC', category: 'UC', price: 7900, image: 'https://i.ibb.co/tTF4140T/60-PUBG-UC.png' },
-  { id: 'pubg-180uc', gameId: 'pubg', name: '180 UC', category: 'UC', price: 11850, image: 'https://i.ibb.co/fGCFFh5y/325-PUBG-UC.png' },
-  { id: 'pubg-300uc', gameId: 'pubg', name: '300 UC', category: 'UC', price: 19750, image: 'https://i.ibb.co/fGCFFh5y/325-PUBG-UC.png' },
-  { id: 'pubg-360uc', gameId: 'pubg', name: '360 UC', category: 'UC', price: 23700, image: 'https://i.ibb.co/fGCFFh5y/325-PUBG-UC.png' },
-  { id: 'pubg-480uc', gameId: 'pubg', name: '480 UC', category: 'UC', price: 31600, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-660uc', gameId: 'pubg', name: '660 UC', category: 'UC', price: 40000, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-1800uc', gameId: 'pubg', name: '1800 UC', category: 'UC', price: 101000, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
-  { id: 'pubg-3600uc', gameId: 'pubg', name: '3,600 UC', category: 'UC', price: 202000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
+  { id: 'pubg-3600uc', gameId: 'pubg', name: '3,600 UC', category: 'UC', price: 202000, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
   { id: 'pubg-8100uc', gameId: 'pubg', name: '8100 UC', category: 'UC', price: 399000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
 
   // HOK - New products with new images - CORRECTED
@@ -63,6 +57,21 @@ export const products: Product[] = [
   { id: 'hok-560', gameId: 'hok', name: '560 Tokens', category: 'tokens', price: 29050, image: 'https://i.ibb.co/dwpNDvjD/01-JR7-W160-FQMJ9-XWWQ21-BFVXVX.jpg' },
   { id: 'hok-830', gameId: 'hok', name: '830 Tokens', category: 'tokens', price: 41500, image: 'https://i.ibb.co/dwpNDvjD/01-JR7-W160-FQMJ9-XWWQ21-BFVXVX.jpg' },
   { id: 'hok-1245', gameId: 'hok', name: '1245 Tokens', category: 'tokens', price: 62250, image: 'https://i.ibb.co/dwpNDvjD/01-JR7-W160-FQMJ9-XWWQ21-BFVXVX.jpg' },
+
+  // Magic Chess
+  { id: 'mc-weekly-pass', gameId: 'magic-chess', name: 'Weekly Pass', category: 'pass', price: 7750, image: 'https://i.ibb.co/wZypZFHg/e406adc7efb93d2994b8bfd30b0f25f0.jpg' },
+  { id: 'mc-2x-50', gameId: 'magic-chess', name: '50 (2x50) 💎', category: '2x', price: 3500, image: 'https://i.ibb.co/r2GCkBSt/1760334222477-bdd28040-0bd9-4dff-b748-ed7b1a0aecdd.png' },
+  { id: 'mc-2x-150', gameId: 'magic-chess', name: '150 (2x150) 💎', category: '2x', price: 10500, image: 'https://i.ibb.co/SXmLqPqp/1760334222447-c62c5300-1e1f-4f91-90f4-d677eeb054db.png' },
+  { id: 'mc-2x-250', gameId: 'magic-chess', name: '250 (2x250) 💎', category: '2x', price: 17500, image: 'https://i.ibb.co/GfBnfkwr/1760334222388-daa6d2f0-0249-4fa5-bb28-5ce48267c1d8.png' },
+  { id: 'mc-2x-500', gameId: 'magic-chess', name: '500 (2x500) 💎', category: '2x', price: 35000, image: 'https://i.ibb.co/GfBnfkwr/1760334222388-daa6d2f0-0249-4fa5-bb28-5ce48267c1d8.png' },
+  { id: 'mc-dm-86', gameId: 'magic-chess', name: '86 💎', category: 'diamonds', price: 4950, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
+  { id: 'mc-dm-172', gameId: 'magic-chess', name: '172 💎', category: 'diamonds', price: 9900, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
+  { id: 'mc-dm-257', gameId: 'magic-chess', name: '257 💎', category: 'diamonds', price: 14850, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
+  { id: 'mc-dm-344', gameId: 'magic-chess', name: '344 💎', category: 'diamonds', price: 19800, image: 'https://i.ibb.co/8g3fNvzk/1760335245056-efd05219-8413-4d21-b8be-79d49af43c09.png' },
+  { id: 'mc-dm-516', gameId: 'magic-chess', name: '516 💎', category: 'diamonds', price: 29700, image: 'https://i.ibb.co/nsJWJzSK/1760335244496-8ccf974b-354c-4832-a3f4-c194147570f5.png' },
+  { id: 'mc-dm-706', gameId: 'magic-chess', name: '706 💎', category: 'diamonds', price: 40000, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
+  { id: 'mc-dm-1354', gameId: 'magic-chess', name: '1354 💎', category: 'diamonds', price: 76500, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
+  { id: 'mc-dm-1825', gameId: 'magic-chess', name: '1825 💎', category: 'diamonds', price: 99450, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
 
   // Telegram
   { id: 'telegram-premium-1y', gameId: 'telegram', name: 'Premium 1 Yrs', category: 'Premium', price: 118500, image: 'https://i.ibb.co/fVKbf2Bw/01-JZ3-RJE7-RGAM58-RVVTY8-GVBFW.jpg'},
