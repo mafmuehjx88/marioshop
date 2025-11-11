@@ -34,7 +34,7 @@ export const products: Product[] = [
   { id: 'dm-514', gameId: 'mlbb', name: '514 💎', category: 'diamonds', price: 29700, vipPrice: 28800, image: 'https://i.ibb.co/nsJWJzSK/1760335244496-8ccf974b-354c-4832-a3f4-c194147570f5.png' },
   { id: 'dm-601', gameId: 'mlbb', name: '601 💎', category: 'diamonds', price: 34650, vipPrice: 33600, image: 'https://i.ibb.co/nsJWJzSK/1760335244496-8ccf974b-354c-4832-a3f4-c194147570f5.png' },
   { id: 'dm-706', gameId: 'mlbb', name: '706 💎', category: 'diamonds', price: 40000, vipPrice: 38800, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
-  { id: 'dm-964', gameId: 'mlbb', name: '964 💎', category: 'diamonds', price: 55396, vipPrice: 54000, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
+  { id: 'dm-946', gameId: 'mlbb', name: '946 💎', category: 'diamonds', price: 55396, vipPrice: 54000, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
   { id: 'dm-1050', gameId: 'mlbb', name: '1050 💎', category: 'diamonds', price: 59500, vipPrice: 58000, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
   { id: 'dm-2100', gameId: 'mlbb', name: '2,100 💎', category: 'diamonds', price: 122240, vipPrice: 119000, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
   { id: 'dm-3150', gameId: 'mlbb', name: '3,150 💎', category: 'diamonds', price: 183360, vipPrice: 178500, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
