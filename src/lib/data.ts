@@ -50,6 +50,7 @@ export const products: Product[] = [
   { id: 'pubg-360uc', gameId: 'pubg', name: '360 UC', category: 'UC', price: 23700, vipPrice: 22800, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-480uc', gameId: 'pubg', name: '480 UC', category: 'UC', price: 31600, vipPrice: 30400, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-660uc', gameId: 'pubg', name: '660 UC', category: 'UC', price: 40000, vipPrice: 38500, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
+  { id: 'pubg-720uc', gameId: 'pubg', name: '720 UC', category: 'UC', price: 45000, vipPrice: 44000, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-1800uc', gameId: 'pubg', name: '1800 UC', category: 'UC', price: 101000, vipPrice: 99000, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
   { id: 'pubg-3600uc', gameId: 'pubg', name: '3,600 UC', category: 'UC', price: 202000, vipPrice: 198000, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
   { id: 'pubg-8100uc', gameId: 'pubg', name: '8100 UC', category: 'UC', price: 399000, vipPrice: 390000, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
