@@ -16,29 +16,29 @@ export const games: Game[] = [
 
 export const products: Product[] = [
   // Mobile Legends - New Data based on user request
-  { id: 'twilight-pass', gameId: 'mlbb', name: 'Twilight Pass', category: 'pass', price: 32000, vipPrice: 32027, image: 'https://i.ibb.co/spGS17Wr/1760695899008.jpg' },
-  { id: 'weekly-pass', gameId: 'mlbb', name: 'Weekly Pass', category: 'pass', price: 5950, vipPrice: 5900, image: 'https://i.ibb.co/wZypZFHg/e406adc7efb93d2994b8bfd30b0f25f0.jpg' },
+  { id: 'twilight-pass', gameId: 'mlbb', name: 'Twilight Pass', category: 'pass', price: 32000, vipPrice: 32000, image: 'https://i.ibb.co/spGS17Wr/1760695899008.jpg' },
+  { id: 'weekly-pass', gameId: 'mlbb', name: 'Weekly Pass', category: 'pass', price: 5950, vipPrice: 5950, image: 'https://i.ibb.co/wZypZFHg/e406adc7efb93d2994b8bfd30b0f25f0.jpg' },
   
   // Double Diamonds
-  { id: '2x-50', gameId: 'mlbb', name: '50 (2x50) 💎', category: '2x', price: 3500, vipPrice: 3200, image: 'https://i.ibb.co/r2GCkBSt/1760334222477-bdd28040-0bd9-4dff-b748-ed7b1a0aecdd.png' },
-  { id: '2x-150', gameId: 'mlbb', name: '150 (2x150) 💎', category: '2x', price: 10500, vipPrice: 9600, image: 'https://i.ibb.co/SXmLqPqp/1760334222447-c62c5300-1e1f-4f91-90f4-d677eeb054db.png' },
-  { id: '2x-250', gameId: 'mlbb', name: '250 (2x250) 💎', category: '2x', price: 17500, vipPrice: 16000, image: 'https://i.ibb.co/GfBnfkwr/1760334222388-daa6d2f0-0249-4fa5-bb28-5ce48267c1d8.png' },
-  { id: '2x-500', gameId: 'mlbb', name: '500 (2x500) 💎', category: '2x', price: 35000, vipPrice: 32000, image: 'https://i.ibb.co/GfBnfkwr/1760334222388-daa6d2f0-0249-4fa5-bb28-5ce48267c1d8.png' },
+  { id: '2x-50', gameId: 'mlbb', name: '50 (2x50) 💎', category: '2x', price: 3500, vipPrice: 3500, image: 'https://i.ibb.co/r2GCkBSt/1760334222477-bdd28040-0bd9-4dff-b748-ed7b1a0aecdd.png' },
+  { id: '2x-150', gameId: 'mlbb', name: '150 (2x150) 💎', category: '2x', price: 10500, vipPrice: 10500, image: 'https://i.ibb.co/SXmLqPqp/1760334222447-c62c5300-1e1f-4f91-90f4-d677eeb054db.png' },
+  { id: '2x-250', gameId: 'mlbb', name: '250 (2x250) 💎', category: '2x', price: 17500, vipPrice: 17500, image: 'https://i.ibb.co/GfBnfkwr/1760334222388-daa6d2f0-0249-4fa5-bb28-5ce48267c1d8.png' },
+  { id: '2x-500', gameId: 'mlbb', name: '500 (2x500) 💎', category: '2x', price: 35000, vipPrice: 35000, image: 'https://i.ibb.co/GfBnfkwr/1760334222388-daa6d2f0-0249-4fa5-bb28-5ce48267c1d8.png' },
 
   // Normal Diamonds - Updated 
-  { id: 'dm-86', gameId: 'mlbb', name: '86 💎', category: 'diamonds', price: 4950, vipPrice: 4850, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
-  { id: 'dm-172', gameId: 'mlbb', name: '172 💎', category: 'diamonds', price: 9900, vipPrice: 9700, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
-  { id: 'dm-257', gameId: 'mlbb', name: '257 💎', category: 'diamonds', price: 14850, vipPrice: 14000, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
-  { id: 'dm-344', gameId: 'mlbb', name: '344 💎', category: 'diamonds', price: 19800, vipPrice: 18980, image: 'https://i.ibb.co/8g3fNvzk/1760335245056-efd05219-8413-4d21-b8be-79d49af43c09.png' },
-  { id: 'dm-429', gameId: 'mlbb', name: '429 💎', category: 'diamonds', price: 24750, vipPrice: 23900, image: 'https://i.ibb.co/8g3fNvzk/1760335245056-efd05219-8413-4d21-b8be-79d49af43c09.png' },
-  { id: 'dm-514', gameId: 'mlbb', name: '514 💎', category: 'diamonds', price: 29700, vipPrice: 28850, image: 'https://i.ibb.co/nsJWJzSK/1760335244496-8ccf974b-354c-4832-a3f4-c194147570f5.png' },
-  { id: 'dm-601', gameId: 'mlbb', name: '601 💎', category: 'diamonds', price: 34650, vipPrice: 33200, image: 'https://i.ibb.co/nsJWJzSK/1760335244496-8ccf974b-354c-4832-a3f4-c194147570f5.png' },
-  { id: 'dm-706', gameId: 'mlbb', name: '706 💎', category: 'diamonds', price: 40000, vipPrice: 37500, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
-  { id: 'dm-946', gameId: 'mlbb', name: '946 💎', category: 'diamonds', price: 55396, vipPrice: 52300, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
-  { id: 'dm-1050', gameId: 'mlbb', name: '1050 💎', category: 'diamonds', price: 59500, vipPrice: 56813, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
-  { id: 'dm-2100', gameId: 'mlbb', name: '2,100 💎', category: 'diamonds', price: 122240, vipPrice: 112000, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
-  { id: 'dm-3150', gameId: 'mlbb', name: '3,150 💎', category: 'diamonds', price: 183360, vipPrice: 167439, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
-  { id: 'dm-4200', gameId: 'mlbb', name: '4,200 💎', category: 'diamonds', price: 244480, vipPrice: 225252, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
+  { id: 'dm-86', gameId: 'mlbb', name: '86 💎', category: 'diamonds', price: 4950, vipPrice: 4950, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
+  { id: 'dm-172', gameId: 'mlbb', name: '172 💎', category: 'diamonds', price: 9900, vipPrice: 9900, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
+  { id: 'dm-257', gameId: 'mlbb', name: '257 💎', category: 'diamonds', price: 14850, vipPrice: 14850, image: 'https://i.ibb.co/GQfMfDhZ/1760335245898-e3d40beb-2e0d-473c-b9ff-be6c797666db.png' },
+  { id: 'dm-344', gameId: 'mlbb', name: '344 💎', category: 'diamonds', price: 19800, vipPrice: 19800, image: 'https://i.ibb.co/8g3fNvzk/1760335245056-efd05219-8413-4d21-b8be-79d49af43c09.png' },
+  { id: 'dm-429', gameId: 'mlbb', name: '429 💎', category: 'diamonds', price: 24750, vipPrice: 24750, image: 'https://i.ibb.co/8g3fNvzk/1760335245056-efd05219-8413-4d21-b8be-79d49af43c09.png' },
+  { id: 'dm-514', gameId: 'mlbb', name: '514 💎', category: 'diamonds', price: 29700, vipPrice: 29700, image: 'https://i.ibb.co/nsJWJzSK/1760335244496-8ccf974b-354c-4832-a3f4-c194147570f5.png' },
+  { id: 'dm-601', gameId: 'mlbb', name: '601 💎', category: 'diamonds', price: 34650, vipPrice: 34650, image: 'https://i.ibb.co/nsJWJzSK/1760335244496-8ccf974b-354c-4832-a3f4-c194147570f5.png' },
+  { id: 'dm-706', gameId: 'mlbb', name: '706 💎', category: 'diamonds', price: 40000, vipPrice: 40000, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
+  { id: 'dm-946', gameId: 'mlbb', name: '946 💎', category: 'diamonds', price: 55396, vipPrice: 55396, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
+  { id: 'dm-1050', gameId: 'mlbb', name: '1050 💎', category: 'diamonds', price: 59500, vipPrice: 59500, image: 'https://i.ibb.co/SwpNnDqk/1760335244180-fc886416-22a7-4a63-9166-5e66419a58c4.png' },
+  { id: 'dm-2100', gameId: 'mlbb', name: '2,100 💎', category: 'diamonds', price: 122240, vipPrice: 122240, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
+  { id: 'dm-3150', gameId: 'mlbb', name: '3,150 💎', category: 'diamonds', price: 183360, vipPrice: 183360, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
+  { id: 'dm-4200', gameId: 'mlbb', name: '4,200 💎', category: 'diamonds', price: 244480, vipPrice: 244480, image: 'https://i.ibb.co/BV24zqgV/1735899441907-5000or-More-MLBB-Diamonds.png' },
 
 
   // PUBG Mobile - Updated Prices with new VIP prices
