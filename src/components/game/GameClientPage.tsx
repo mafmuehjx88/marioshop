@@ -367,7 +367,7 @@ Order Time: ${new Date().toLocaleString('en-US', {
         return (
           <>
             <ProductGrid
-              title="Weekly Pass & Twilight Pass"
+              title="Weekly Pass"
               products={productGroups['pass'] || []}
               onProductClick={handleProductClick}
               gridCols="grid-cols-3"
@@ -658,3 +658,5 @@ Order Time: ${new Date().toLocaleString('en-US', {
     </div>
   );
 }
+
+    
