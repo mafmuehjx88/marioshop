@@ -95,14 +95,6 @@ export interface PlaceholderImage {
     imageHint?: string;
 }
 
-export interface SmileCode {
-  id?: string;
-  code: string;
-  productId: string;
-  productName: string;
-  price: number;
-  isUsed: boolean;
-  usedBy: string | null;
-  usedAt: Timestamp | FieldValue | string | null;
-  createdAt: Timestamp | FieldValue | string;
+export interface AppStats {
+    totalOrders: number;
 }

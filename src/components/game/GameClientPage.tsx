@@ -19,8 +19,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Info, Loader2, Minus, Plus, ShoppingBag, UserCheck, ShieldQuestion, AlertTriangle } from 'lucide-react';
 import {
   doc,
-  addDoc,
-  updateDoc,
+  writeBatch,
   increment,
   collection,
   serverTimestamp,
@@ -175,36 +174,13 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
 
     setIsPurchasing(true);
     const userDocRef = doc(db, 'users', user.uid);
+    const orderId = generateOrderId();
     
-    // --- Balance Deduction ---
-    try {
-      await updateDoc(userDocRef, {
-        walletBalance: increment(-finalPrice),
-      });
-    } catch (error: any) {
-      console.error('Balance deduction failed:', error);
-      
-      const permissionError = new FirestorePermissionError({
-        path: userDocRef.path,
-        operation: 'update',
-        requestResourceData: { walletBalance: `increment(${-finalPrice})` },
-      });
-      errorEmitter.emit('permission-error', permissionError);
-
-      toast({
-        title: 'Purchase Failed',
-        description:
-          'Could not deduct balance due to a permission error. Please contact support.',
-        variant: 'destructive',
-      });
-      setIsPurchasing(false);
-      return; // Stop the process if balance deduction fails
-    }
+    // Create a batch write
+    const batch = writeBatch(db);
 
     // --- Order Creation ---
-    try {
-      const orderId = generateOrderId();
-      const orderData = {
+    const orderData = {
         id: orderId,
         userId: user.uid,
         username: userProfile.username,
@@ -212,102 +188,101 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
         gameName: game.name,
         itemId: selectedProduct.id,
         itemName: `${selectedProduct.name}${
-          isQuantityChangable ? ` (x${quantity})` : ''
+            isQuantityChangable ? ` (x${quantity})` : ''
         }`,
         price: finalPrice,
         gameUserId: userGameId,
         gameServerId: userServerId || '',
-        gameUserName: playerName || 'Verification Failed', // Save verification status
+        gameUserName: playerName || 'Verification Failed',
         paymentMethod: 'Wallet',
         status: 'Pending' as const,
         createdAt: serverTimestamp(),
-      };
-      await addDoc(collection(db, `users/${user.uid}/orders`), orderData);
+    };
+    const orderRef = doc(db, `users/${user.uid}/orders`, orderId);
+    batch.set(orderRef, orderData);
+    
+    // --- Balance Deduction ---
+    batch.update(userDocRef, { walletBalance: increment(-finalPrice) });
 
-      // --- Send notification ONLY after order is successfully created ---
-      const identifierLabel = game.userIdentifierLabel || 'Game User ID';
-      const notificationMessage = `
-New Order Received!
-----------------------
-Order ID: \`${orderId}\`
-Game: *${orderData.gameName}*
-Item: *${orderData.itemName}*
-Price: *${finalPrice.toLocaleString()} Ks*
-----------------------
-Username: \`${userProfile.username}\`
-${playerName ? `Player Name: \`${playerName}\`` : 'Player Name: `Verification Failed`'}
-${identifierLabel}: \`${userGameId}\`
-${userServerId ? `Game Server ID: \`${userServerId}\`` : ''}
-----------------------
-Payment: Wallet
-Order Time: ${new Date().toLocaleString('en-US', {
-        timeZone: 'Asia/Yangon',
-      })}
-`;
-      await sendTelegramNotification(notificationMessage);
+    // --- Increment Total Order Stat ---
+    const statsRef = doc(db, 'settings', 'stats');
+    batch.set(statsRef, { totalOrders: increment(1) }, { merge: true });
 
-      // --- Final Success Toast ---
-      const isPremiumToast = game.id === 'telegram' && selectedProduct.category === 'Premium';
-      const isSpecialDurationToast = game.id === 'tiktok' || 
-                             (game.id === 'telegram' && (selectedProduct.category === 'Subscribers' || selectedProduct.category === 'Boost'));
+    try {
+        await batch.commit();
 
-      if (isPremiumToast) {
-        toast({
-            title: 'Premium ဝယ်ယူမှုအောင်မြင်ပါတယ်',
-            description: 'အချိန်ခနစောင့်ပေးပါ တစ်ခုခု လိုအပ်တာရှိရင် ဒီကိုလာပေးပါ - @mario_official_2079',
-        });
-      } else if (isSpecialDurationToast) {
-        toast({
-          title: 'အောင်မြင်ပါတယ်',
-          description: '3 မိနစ်ကနေ 24 နာရီအတွင် အကုန်ရောက်ပါမယ်',
-        });
-      } else {
-        toast({
-          title: "အောင်မြင်ပါတယ်",
-          description: "Stock ကုန်နေလို့ ခနစောင့်ပေးပါ 10 မိနစ်အတွင်းအကောင့်ထဲရောက်ပါမယ်",
-        });
-      }
+        // --- Send notification ONLY after order is successfully created ---
+        const identifierLabel = game.userIdentifierLabel || 'Game User ID';
+        const notificationMessage = `
+  New Order Received!
+  ----------------------
+  Order ID: \`${orderId}\`
+  Game: *${orderData.gameName}*
+  Item: *${orderData.itemName}*
+  Price: *${finalPrice.toLocaleString()} Ks*
+  ----------------------
+  Username: \`${userProfile.username}\`
+  ${playerName ? `Player Name: \`${playerName}\`` : 'Player Name: `Verification Failed`'}
+  ${identifierLabel}: \`${userGameId}\`
+  ${userServerId ? `Game Server ID: \`${userServerId}\`` : ''}
+  ----------------------
+  Payment: Wallet
+  Order Time: ${new Date().toLocaleString('en-US', {
+          timeZone: 'Asia/Yangon',
+        })}
+  `;
+        await sendTelegramNotification(notificationMessage);
 
-      setSelectedProduct(null); // This will also trigger the useEffect to clear fields
+        // --- Final Success Toast ---
+        const isPremiumToast = game.id === 'telegram' && selectedProduct.category === 'Premium';
+        const isSpecialDurationToast = game.id === 'tiktok' || 
+                               (game.id === 'telegram' && (selectedProduct.category === 'Subscribers' || selectedProduct.category === 'Boost'));
+
+        if (isPremiumToast) {
+          toast({
+              title: 'Premium ဝယ်ယူမှုအောင်မြင်ပါတယ်',
+              description: 'အချိန်ခနစောင့်ပေးပါ တစ်ခုခု လိုအပ်တာရှိရင် ဒီကိုလာပေးပါ - @mario_official_2079',
+          });
+        } else if (isSpecialDurationToast) {
+          toast({
+            title: 'အောင်မြင်ပါတယ်',
+            description: '3 မိနစ်ကနေ 24 နာရီအတွင် အကုန်ရောက်ပါမယ်',
+          });
+        } else {
+          toast({
+            title: "အောင်မြင်ပါတယ်",
+            description: "Stock ကုန်နေလို့ ခနစောင့်ပေးပါ 10 မိနစ်အတွင်းအကောင့်ထဲရောက်ပါမယ်",
+          });
+        }
+        
+        setSelectedProduct(null); // This will also trigger the useEffect to clear fields
 
     } catch (error: any) {
-      console.error('Order creation or notification failed:', error);
+        console.error('Batch write (order, balance, stats) failed:', error);
 
-      // --- Rollback Balance ---
-      toast({
-        title: 'Purchase Failed',
-        description:
-          'An error occurred while creating your order. We are automatically refunding your balance.',
-        variant: 'destructive',
-      });
-      
-      try {
-        await updateDoc(userDocRef, {
-          walletBalance: increment(finalPrice), // Add the balance back
-        });
+        // Emit a more detailed error for development if it's a permission issue
+        if (error.code === 'permission-denied') {
+            const permissionError = new FirestorePermissionError({
+                path: `users/${user.uid}/orders or settings/stats`,
+                operation: 'create/update',
+                requestResourceData: { orderData, finalPrice },
+            });
+            errorEmitter.emit('permission-error', permissionError);
+        }
+
         toast({
-          title: 'Balance Restored',
-          description: 'Your balance has been successfully restored.',
-        });
-      } catch (rollbackError: any) {
-         console.error('CRITICAL: Balance rollback failed:', rollbackError);
-         const permissionError = new FirestorePermissionError({
-            path: userDocRef.path,
-            operation: 'update',
-            requestResourceData: { walletBalance: `increment(${finalPrice})` },
-          });
-         errorEmitter.emit('permission-error', permissionError);
-         toast({
-            title: 'CRITICAL ERROR',
-            description: 'Could not restore your balance automatically. Please contact support immediately!',
+            title: 'Purchase Failed',
+            description:
+            'An error occurred. Your balance has NOT been charged. Please try again.',
             variant: 'destructive',
-            duration: 10000,
-         });
-      }
+        });
+        
+        // No need to rollback as the batch failed and didn't commit.
+
     } finally {
-      setIsPurchasing(false);
+        setIsPurchasing(false);
     }
-  };
+};
 
   const getDialogMessage = () => {
     if (selectedProduct?.gameId === 'telegram') {
@@ -658,5 +633,3 @@ Order Time: ${new Date().toLocaleString('en-US', {
     </div>
   );
 }
-
-    

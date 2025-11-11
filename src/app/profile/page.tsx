@@ -5,13 +5,67 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { staticImages } from '@/lib/data';
 import Link from 'next/link';
-import { Send, LogOut, Phone } from 'lucide-react';
+import { Send, LogOut, Phone, ShoppingCart } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { doc, onSnapshot } from 'firebase/firestore';
+import type { AppStats } from '@/lib/types';
+import { cn } from '@/lib/utils';
+
+
+function TotalOrdersCounter() {
+    const [stats, setStats] = useState<AppStats | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const statsRef = doc(db, 'settings', 'stats');
+        const unsubscribe = onSnapshot(statsRef, 
+            (docSnap) => {
+                if (docSnap.exists()) {
+                    setStats(docSnap.data() as AppStats);
+                } else {
+                    setStats({ totalOrders: 0 }); // Default if not exists
+                }
+                setLoading(false);
+            },
+            (error) => {
+                console.error("Error fetching app stats:", error);
+                setStats({ totalOrders: 0 });
+                setLoading(false);
+            }
+        );
+
+        return () => unsubscribe();
+    }, []);
+
+    const orderCount = stats?.totalOrders ?? 0;
+
+    return (
+        <Card className="bg-primary/10 border-primary/20">
+            <CardContent className="p-4 text-center">
+                <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">
+                    စုစုပေါင်းအော်ဒါများ
+                </h3>
+                {loading ? (
+                    <Skeleton className="h-10 w-24 mx-auto mt-2 bg-primary/20" />
+                ) : (
+                    <div className="flex items-center justify-center gap-3 mt-1">
+                        <ShoppingCart className="h-7 w-7 text-primary" />
+                        <p className="text-4xl font-bold text-primary">
+                            {orderCount.toLocaleString()}
+                        </p>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
+
 
 export default function ProfilePage() {
   const { userProfile, loading } = useAuth();
@@ -49,6 +103,9 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-4 rounded-lg bg-white p-4 text-black">
+      {/* Total Orders Counter */}
+      <TotalOrdersCounter />
+
       {/* Profile Card */}
       <div className="rounded-lg bg-gray-100 p-4 text-black">
         <div className="flex items-center gap-4">
