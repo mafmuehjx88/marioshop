@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 function TotalOrdersCounter() {
     const [stats, setStats] = useState<AppStats | null>(null);
     const [loading, setLoading] = useState(true);
+    const baseOrderCount = 864;
 
     useEffect(() => {
         const statsRef = doc(db, 'settings', 'stats');
@@ -43,20 +44,20 @@ function TotalOrdersCounter() {
         return () => unsubscribe();
     }, []);
 
-    const orderCount = stats?.totalOrders ?? 0;
+    const orderCount = baseOrderCount + (stats?.totalOrders ?? 0);
 
     return (
-        <Card className="bg-primary/10 border-primary/20">
+        <Card className="bg-primary border-primary/20">
             <CardContent className="p-4 text-center">
-                <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">
+                <h3 className="text-sm font-semibold text-primary-foreground uppercase tracking-wider">
                     စုစုပေါင်းအော်ဒါများ
                 </h3>
                 {loading ? (
-                    <Skeleton className="h-10 w-24 mx-auto mt-2 bg-primary/20" />
+                    <Skeleton className="h-10 w-24 mx-auto mt-2 bg-primary/50" />
                 ) : (
                     <div className="flex items-center justify-center gap-3 mt-1">
-                        <ShoppingCart className="h-7 w-7 text-primary" />
-                        <p className="text-4xl font-bold text-primary">
+                        <ShoppingCart className="h-7 w-7 text-primary-foreground" />
+                        <p className="text-4xl font-bold text-primary-foreground">
                             {orderCount.toLocaleString()}
                         </p>
                     </div>
