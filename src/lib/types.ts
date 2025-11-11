@@ -7,6 +7,7 @@ export interface UserProfile {
   email: string;
   walletBalance: number;
   createdAt: Timestamp | FieldValue;
+  isVip?: boolean;
 }
 
 export interface Game {
@@ -25,6 +26,7 @@ export interface Product {
   name: string;
   category: string;
   price: number;
+  vipPrice?: number;
   image: string; // This is now a direct URL
 }
 

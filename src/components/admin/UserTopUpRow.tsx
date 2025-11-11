@@ -18,10 +18,11 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { doc, updateDoc, increment } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Star } from 'lucide-react';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 import { cn } from '@/lib/utils';
+import { Badge } from '../ui/badge';
 
 interface UserTopUpRowProps {
   user: UserProfile;
@@ -33,6 +34,7 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [amount, setAmount] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
+  const [isVipUpdating, setIsVipUpdating] = useState(false);
   const [actionType, setActionType] = useState<ActionType>('add');
   const { toast } = useToast();
 
@@ -88,6 +90,29 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
     }
   };
 
+  const handleToggleVip = async () => {
+    setIsVipUpdating(true);
+    const userDocRef = doc(db, 'users', user.uid);
+    const newVipStatus = !user.isVip;
+
+    try {
+        await updateDoc(userDocRef, { isVip: newVipStatus });
+        toast({
+            title: `VIP Status Updated`,
+            description: `${user.username} is now ${newVipStatus ? 'a VIP' : 'no longer a VIP'}.`
+        });
+    } catch (error) {
+        console.error('Error updating VIP status:', error);
+        toast({
+            title: 'Error',
+            description: 'Failed to update VIP status.',
+            variant: 'destructive',
+        });
+    } finally {
+        setIsVipUpdating(false);
+    }
+  };
+
   const currentBalance = user.walletBalance;
   
   const getDialogTitle = () => {
@@ -107,7 +132,10 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
       <Card className="p-3">
          <div className="flex items-start justify-between">
             <div className="space-y-1">
-              <p className="font-semibold text-primary">{user.username}</p>
+              <div className="flex items-center gap-2">
+                <p className="font-semibold text-primary">{user.username}</p>
+                {user.isVip && <Badge className="bg-yellow-400 text-black hover:bg-yellow-500">VIP</Badge>}
+              </div>
               <p className="text-xs text-muted-foreground">{user.email}</p>
             </div>
              <div className="text-right">
@@ -116,13 +144,30 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
                 </p>
             </div>
          </div>
-         <div className="mt-3">
+         <div className="mt-3 grid grid-cols-2 gap-2">
             <div className="space-y-1">
                 <p className="text-xs font-bold text-center text-muted-foreground">Main Wallet</p>
                 <div className="grid grid-cols-2 gap-1">
                     <Button size="sm" className="h-8" onClick={() => handleOpenDialog('add')}>Top Up</Button>
                     <Button size="sm" className="h-8" variant="destructive" onClick={() => handleOpenDialog('deduct')}>Deduct</Button>
                 </div>
+            </div>
+             <div className="space-y-1">
+                <p className="text-xs font-bold text-center text-muted-foreground">VIP Status</p>
+                <Button 
+                    size="sm" 
+                    variant={user.isVip ? "secondary" : "default"} 
+                    className={cn("h-8 w-full", user.isVip ? "" : "bg-yellow-500 hover:bg-yellow-600")}
+                    onClick={handleToggleVip}
+                    disabled={isVipUpdating}
+                >
+                    {isVipUpdating ? <Loader2 className="animate-spin" /> : (
+                        <>
+                            <Star className="mr-2 h-4 w-4" />
+                            {user.isVip ? 'Remove VIP' : 'Make VIP'}
+                        </>
+                    )}
+                </Button>
             </div>
          </div>
       </Card>

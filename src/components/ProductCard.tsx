@@ -5,6 +5,7 @@ import type { Product } from '@/lib/types';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/contexts/AuthContext';
 // import Image from 'next/image'; // No longer using Next/Image
 
 interface ProductCardProps {
@@ -13,11 +14,14 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onClick }: ProductCardProps) {
+  const { isVip } = useAuth();
   const is2xProduct = product.category === '2x';
   const isPassProduct = product.category === 'pass';
   const isPubgProduct = product.gameId === 'pubg';
   const isTelegramProduct = product.gameId === 'telegram';
   const isTiktokProduct = product.gameId === 'tiktok';
+
+  const displayPrice = isVip && product.vipPrice ? product.vipPrice : product.price;
 
   return (
     <Card
@@ -48,7 +52,7 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
             <p className="text-center text-[11px] font-semibold leading-tight text-black flex items-center h-full whitespace-pre-wrap">
               {product.name}
             </p>
-            <p className="text-xs font-bold text-yellow-400">{product.price.toLocaleString()} Ks</p>
+            <p className="text-xs font-bold text-yellow-400">{displayPrice.toLocaleString()} Ks</p>
         </div>
       </CardContent>
     </Card>

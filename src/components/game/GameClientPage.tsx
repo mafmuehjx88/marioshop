@@ -16,7 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Info, Loader2, Minus, Plus, ShoppingBag, UserCheck, ShieldQuestion, AlertTriangle } from 'lucide-react';
+import { Info, Loader2, Minus, Plus, ShoppingBag, UserCheck, ShieldQuestion, AlertTriangle, Star } from 'lucide-react';
 import {
   doc,
   writeBatch,
@@ -40,7 +40,7 @@ interface GameClientPageProps {
 
 export default function GameClientPage({ game, products }: GameClientPageProps) {
   const router = useRouter();
-  const { userProfile, user } = useAuth();
+  const { userProfile, user, isVip } = useAuth();
   const { toast } = useToast();
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -61,11 +61,20 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
   const is2xProduct = selectedProduct?.category === '2x';
   const isQuantityChangable = isPassProduct || is2xProduct || selectedProduct?.gameId === 'telegram' || selectedProduct?.gameId === 'tiktok';
 
+  const getPrice = useCallback((product: Product | null) => {
+    if (!product) return 0;
+    // VIP users get vipPrice if it exists, otherwise they get the normal price
+    if (isVip && product.vipPrice) {
+      return product.vipPrice;
+    }
+    return product.price;
+  }, [isVip]);
+
 
   const finalPrice = selectedProduct
     ? isQuantityChangable
-      ? selectedProduct.price * quantity
-      : selectedProduct.price
+      ? getPrice(selectedProduct) * quantity
+      : getPrice(selectedProduct)
     : 0;
 
   const hasSufficientBalance = userProfile
@@ -214,7 +223,7 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
         // --- Send notification ONLY after order is successfully created ---
         const identifierLabel = game.userIdentifierLabel || 'Game User ID';
         const notificationMessage = `
-  New Order Received!
+  New Order Received! ${userProfile.isVip ? '⭐ VIP' : ''}
   ----------------------
   Order ID: \`${orderId}\`
   Game: *${orderData.gameName}*
@@ -527,12 +536,19 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
             <h3 className="font-bold text-base text-[#111827]">Account Info</h3>
 
             <div className="space-y-2.5">
-               <Input
-                  className="h-10 rounded-md border-[#E5E7EB] bg-gray-100 text-black"
-                  value={userProfile?.username || ''}
-                  readOnly
-                  disabled
-                />
+               <div className="relative">
+                  <Input
+                    className="h-10 rounded-md border-[#E5E7EB] bg-gray-100 text-black pr-10"
+                    value={userProfile?.username || ''}
+                    readOnly
+                    disabled
+                  />
+                  {isVip && (
+                    <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                      <Star className="h-5 w-5 text-yellow-500 fill-yellow-400" />
+                    </div>
+                  )}
+               </div>
              {(game.needsUserIdentifier || game.needsServerId) && (
               <div className="flex gap-2.5">
                 {game.needsUserIdentifier && (

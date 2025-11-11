@@ -14,6 +14,7 @@ interface AuthContextType {
   userProfile: UserProfile | null;
   loading: boolean;
   isAdmin: boolean;
+  isVip: boolean;
   hasUnreadNotifications: boolean;
   isOnline: boolean;
 }
@@ -32,6 +33,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isVip, setIsVip] = useState(false);
   const [hasUnreadNotifications, setHasUnreadNotifications] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
   const router = useRouter();
@@ -55,15 +57,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         profileUnsubscribe = onSnapshot(userDocRef, 
           (docSnap) => {
             if (docSnap.exists()) {
-              setUserProfile({ ...docSnap.data(), uid: docSnap.id } as UserProfile);
+              const profile = { ...docSnap.data(), uid: docSnap.id } as UserProfile;
+              setUserProfile(profile);
+              setIsVip(!!profile.isVip);
             } else {
               setUserProfile(null);
+              setIsVip(false);
             }
             setLoading(false);
           }, 
           (error) => {
             console.error("AuthContext: Error listening to user profile:", error);
             setUserProfile(null);
+            setIsVip(false);
             setLoading(false);
           }
         );
@@ -80,6 +86,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(null);
         setUserProfile(null);
         setIsAdmin(false);
+        setIsVip(false);
         setHasUnreadNotifications(false);
         setLoading(false);
       }
@@ -131,7 +138,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [user, isAdmin, loading, pathname, router]);
 
-  const value = { user, userProfile, loading, isAdmin, hasUnreadNotifications, isOnline };
+  const value = { user, userProfile, loading, isAdmin, isVip, hasUnreadNotifications, isOnline };
   
   return (
     <AuthContext.Provider value={value}>
