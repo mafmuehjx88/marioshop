@@ -59,7 +59,7 @@ export const products: Product[] = [
   { id: 'hok-1245', gameId: 'hok', name: '1245 Tokens', category: 'tokens', price: 62250, image: 'https://i.ibb.co/dwpNDvjD/01-JR7-W160-FQMJ9-XWWQ21-BFVXVX.jpg' },
 
   // Magic Chess
-  { id: 'mc-weekly-pass', gameId: 'magic-chess', name: 'Weekly Pass', category: 'pass', price: 7750, image: 'https://i.ibb.co/ynT4jWJV/01-K22-J717-V63320-EJDVGKFSGFQ.png' },
+  { id: 'mc-weekly-pass', gameId: 'magic-chess', name: 'Weekly Pass', category: 'pass', price: 7750, image: 'https://i.ibb.co/8LdWBpHk/01-K22-J717-V63320-EJDVGKFSGFQ.png' },
   { id: 'mc-2x-50', gameId: 'magic-chess', name: '50 (2x50) 💎', category: '2x', price: 3500, image: 'https://i.ibb.co/JRBs11pp/01-JMMXDE5-QCF7-YVS66-FMRR1-N31.png' },
   { id: 'mc-2x-150', gameId: 'magic-chess', name: '150 (2x150) 💎', category: '2x', price: 10500, image: 'https://i.ibb.co/JRBs11pp/01-JMMXDE5-QCF7-YVS66-FMRR1-N31.png' },
   { id: 'mc-2x-250', gameId: 'magic-chess', name: '250 (2x250) 💎', category: '2x', price: 17500, image: 'https://i.ibb.co/3971fSCL/01-JMMXM7-NRGJC8-FVHKKCVWCGEP.png' },
