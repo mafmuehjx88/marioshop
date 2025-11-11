@@ -545,7 +545,7 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
                   />
                   {isVip && (
                     <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                      <Star className="h-5 w-5 text-yellow-500 fill-yellow-400" />
+                      <Star className="h-5 w-5 text-yellow-500 fill-current" />
                     </div>
                   )}
                </div>

@@ -11,11 +11,12 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { staticImages } from '@/lib/data';
 import Link from 'next/link';
-import { Send, LogOut, Phone, ShoppingCart } from 'lucide-react';
+import { Send, LogOut, Phone, ShoppingCart, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import type { AppStats } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
 
 
 function TotalOrdersCounter() {
@@ -69,7 +70,7 @@ function TotalOrdersCounter() {
 
 
 export default function ProfilePage() {
-  const { userProfile, loading } = useAuth();
+  const { userProfile, loading, isVip } = useAuth();
   const router = useRouter();
 
   const zenithLogo = staticImages['zenith-logo'];
@@ -122,7 +123,15 @@ export default function ProfilePage() {
             </div>
           )}
           <div className="space-y-1">
-            <p className="text-xl font-bold">{userProfile.username}</p>
+            <div className="flex items-center gap-2">
+                <p className="text-xl font-bold">{userProfile.username}</p>
+                {isVip && (
+                    <Badge className="bg-yellow-400 text-black hover:bg-yellow-500">
+                        <Star className="mr-1 h-3 w-3" />
+                        VIP
+                    </Badge>
+                )}
+            </div>
             <p className="text-lg font-semibold text-blue-600">
               {userProfile.walletBalance.toLocaleString()} ကျပ်
             </p>

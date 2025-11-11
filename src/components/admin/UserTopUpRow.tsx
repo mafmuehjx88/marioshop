@@ -134,7 +134,12 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <p className="font-semibold text-primary">{user.username}</p>
-                {user.isVip && <Badge className="bg-yellow-400 text-black hover:bg-yellow-500">VIP</Badge>}
+                {user.isVip && (
+                    <Badge className="bg-yellow-400 text-black hover:bg-yellow-500">
+                        <Star className="mr-1 h-3 w-3" />
+                        VIP
+                    </Badge>
+                )}
               </div>
               <p className="text-xs text-muted-foreground">{user.email}</p>
             </div>
