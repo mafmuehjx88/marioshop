@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -9,6 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { X } from 'lucide-react';
+import { staticImages } from '@/lib/data';
 
 const POPUP_SEEN_KEY = 'welcomePopupSeen';
 
@@ -28,11 +30,13 @@ export default function WelcomePopup() {
     setIsOpen(false);
   };
 
+  const eventImage = staticImages['event-popup'];
+
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-[340px] w-[90vw] bg-white text-black p-0 rounded-lg overflow-hidden">
         <DialogHeader className="sr-only">
-            <DialogTitle>Welcome to AT Game Store</DialogTitle>
+            <DialogTitle>Event Announcement</DialogTitle>
         </DialogHeader>
         <button
             onClick={handleClose}
@@ -43,32 +47,24 @@ export default function WelcomePopup() {
         </button>
         <div className="p-6 space-y-4 text-center">
             <h2 className="text-xl font-bold text-gray-800">
-                AT Game Store က ကြိုဆိုပါတယ်ဗျ..
+                Event Phase 2
             </h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-                ငွေဖြည့်ထားရင် ကြိုက်တဲ့အချိန်ဝယ်လို့ရတာမလို့ ကြိုတင်ငွေဖြည့်ထားခြင်းဖြင့် အဆင်ပြေကြပါစေ.. သုံးနည်းမသိပါက - App အသုံးနည်း ဆိုတဲ့စာရဲ့ အပေါ်က နှစ်ခုကို နှိပ်ကြည့်ပေးပါဗျ။
-            </p>
-            <div className="text-sm text-gray-700 space-y-2 font-medium">
-                <p>
-                    ငွေဖြည့်တဲ့အခါ မနက် <span className="font-bold text-red-600">9</span>နာရီက ည <span className="font-bold text-red-600">10</span> နာရီအတွင်းထည့်ပါက
-                    <br/>
-                    Account ထဲကို <span className="font-bold text-red-600">3min</span> ကနေ <span className="font-bold text-red-600">15min</span>အတွင်းရောက်လာမှာဖြစ်ပါတယ်
-                </p>
-                <div className="relative my-2">
-                    <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t-2 border-red-500" />
-                    </div>
-                </div>
-                 <p className="pt-2">
-                    ကြိုတင်ငွေဖြည့်သွင်းထားပါက <span className="font-bold text-red-600">24</span>နာရီ
-                    <br/>
-                    ကိုယ့်ကြိုက်တဲ့အချိန် ဝယ်ယူနိုင်ပါပဲ ဖြစ်ပါတယ်ဗျ
-                </p>
-            </div>
-             <p className="font-bold text-lg text-red-600 pt-2">
-                အခုဝယ် အခုရမစောင့်ရပါဘူး
+                Event နေ့ငွေသွင်းတာမစောင့်ချင်ရင် Event နေ့မ ရောက်ခင်ထဲကကြိုထည့်ထားပါ ။ Event လာမှထ ည့်ရင်တော့စောင့်ရမှာပါ ( ငွေကြိုသွင်းထားရင်စောင့်စရာမလိုဘဲ ဘယ်ချိန်ဖြစ်ဖြစ်ထည့်လို့ရပါတယ် )
             </p>
         </div>
+        {eventImage && (
+            <div className="px-6 pb-6">
+                <Image
+                    src={eventImage.imageUrl}
+                    alt={eventImage.description}
+                    width={400}
+                    height={500}
+                    className="w-full h-auto object-cover rounded-md"
+                    data-ai-hint={eventImage.imageHint}
+                />
+            </div>
+        )}
       </DialogContent>
     </Dialog>
   );
