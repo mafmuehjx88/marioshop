@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Product } from '@/lib/types';
@@ -24,7 +25,7 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
 
   return (
     <Card
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-md border border-white/20 bg-card/80 text-card-foreground transition-all duration-300 hover:border-white hover:bg-muted"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-md border border-white bg-card/80 text-card-foreground transition-all duration-300 hover:border-primary hover:bg-muted"
       onClick={() => onClick(product)}
     >
       <CardContent className="relative flex flex-1 flex-col justify-start p-2 text-left">
