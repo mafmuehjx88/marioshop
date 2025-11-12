@@ -185,15 +185,13 @@ export const staticImages: StaticImages = {
         imageHint: 'gaming character'
     },
     'carousel-1': {
-        imageUrl: 'https://picsum.photos/seed/carousel1/800/450',
+        imageUrl: 'https://i.ibb.co/C3Kn6Qzv/6903870af3e7cf77ba40e1333b2e87e0.jpg',
         description: 'First promotional image for carousel',
         imageHint: 'epic game battle'
     },
     'carousel-2': {
-        imageUrl: 'https://picsum.photos/seed/carousel2/800/450',
+        imageUrl: 'https://i.ibb.co/w2dSrNm/8f9bf7b5118f20449f2eac93c4ba74c0.jpg',
         description: 'Second promotional image for carousel',
         imageHint: 'new game character'
     }
 }
-
-    
