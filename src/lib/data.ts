@@ -170,7 +170,7 @@ export const staticImages: StaticImages = {
         imageHint: 'shop logo'
     },
     'category-game': {
-        imageUrl: 'https://i.ibb.co/fY0HhBH0/images.png',
+        imageUrl: 'https://i.ibb.co/zV6jTfhj/accountl.png',
         description: 'Category image for games',
         imageHint: 'gaming controller'
     },
