@@ -105,7 +105,6 @@ export default function Home() {
                            ) : <Skeleton className="w-full h-full" />}
                             <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-2">
                                 <h3 className="text-white text-sm font-bold">{card.title}</h3>
-                                <p className="text-white/80 text-[10px] leading-tight">{card.description}</p>
                             </div>
                         </div>
                     </Card>
