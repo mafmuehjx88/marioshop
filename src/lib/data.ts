@@ -183,5 +183,15 @@ export const staticImages: StaticImages = {
         imageUrl: 'https://i.ibb.co/Hh7n8yW/news-category.jpg',
         description: 'Category image for game news',
         imageHint: 'gaming news'
+    },
+    'carousel-1': {
+        imageUrl: 'https://picsum.photos/seed/carousel1/800/450',
+        description: 'First promotional image for carousel',
+        imageHint: 'epic game battle'
+    },
+    'carousel-2': {
+        imageUrl: 'https://picsum.photos/seed/carousel2/800/450',
+        description: 'Second promotional image for carousel',
+        imageHint: 'new game character'
     }
 }

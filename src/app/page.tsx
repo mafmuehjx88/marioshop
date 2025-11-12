@@ -8,6 +8,7 @@ import { staticImages } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/AuthContext';
 import { Bell, FileText, ShoppingBag, Wallet } from 'lucide-react';
+import ImageCarousel from '@/components/ImageCarousel';
 
 const categoryCards = [
     {
@@ -85,6 +86,9 @@ export default function Home() {
                 <p className="text-sm">ယုံကြည်စိတ်ချစွာဖြင့် 24/7 ဝန်ဆောင်မှု</p>
             </CardContent>
         </Card>
+
+        {/* Image Carousel */}
+        <ImageCarousel />
         
         {/* Category Cards */}
         <div className="grid grid-cols-3 gap-3">
