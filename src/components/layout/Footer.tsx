@@ -26,19 +26,19 @@ export default function Footer() {
   
   if (loading) {
     return (
-        <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md border-t border-border/50 bg-card/80 backdrop-blur-lg">
+        <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md border-t border-white/20 bg-background/80 backdrop-blur-lg">
             <div className="flex h-full items-center justify-around">
-                <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted"></div>
-                <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted"></div>
-                <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted"></div>
-                <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted"></div>
+                <div className="h-8 w-1/4 animate-pulse rounded-md bg-white/20"></div>
+                <div className="h-8 w-1/4 animate-pulse rounded-md bg-white/20"></div>
+                <div className="h-8 w-1/4 animate-pulse rounded-md bg-white/20"></div>
+                <div className="h-8 w-1/4 animate-pulse rounded-md bg-white/20"></div>
             </div>
         </footer>
     )
   }
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md border-t border-border bg-card/80 backdrop-blur-lg">
+    <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md border-t border-white/20 bg-background/80 backdrop-blur-lg">
       <nav className="flex h-full items-center justify-around">
         {navItems.map((item) => {
           const isActive = (pathname === "/" && item.href === "/") || (item.href !== "/" && pathname.startsWith(item.href));
@@ -48,7 +48,7 @@ export default function Footer() {
               href={item.href}
               className={cn(
                 "flex flex-col items-center justify-center gap-1 p-2 text-xs font-medium transition-colors w-full h-full",
-                isActive ? "text-primary" : "text-muted-foreground hover:text-primary"
+                isActive ? "text-white" : "text-white/60 hover:text-white"
               )}
             >
               <item.icon className="h-6 w-6" />

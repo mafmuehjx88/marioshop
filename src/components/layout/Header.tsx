@@ -48,7 +48,7 @@ function AdminSheet() {
         <Sheet>
             <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
-                    <ShieldCheck className="h-6 w-6 text-primary" />
+                    <ShieldCheck className="h-6 w-6 text-white" />
                 </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[280px] p-0">
@@ -77,7 +77,7 @@ function UserSheet() {
      return (
         <Sheet>
             <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" className='text-white'>
                     <Menu className="h-6 w-6" />
                 </Button>
             </SheetTrigger>
@@ -109,14 +109,14 @@ export default function Header() {
   return (
     <header className={cn(
         "sticky top-0 z-20 flex h-16 items-center justify-between px-4",
-        "bg-card/80 backdrop-blur-lg border-b border-border"
+        "bg-background/80 backdrop-blur-lg border-b border-white/20"
     )}>
       {/* Left Section */}
       <div className="flex items-center gap-2">
         { user && <UserSheet /> }
       </div>
       
-      <h1 className="text-xl font-bold text-primary">AT Game Store</h1>
+      <h1 className="text-xl font-bold text-white">AT Game Store</h1>
 
       {/* Right Section */}
       <div className="flex items-center gap-2">
