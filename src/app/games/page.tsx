@@ -15,9 +15,9 @@ export default function GamesPage() {
     <div className="space-y-6">
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
-          <ArrowLeft />
+          <ArrowLeft className="text-white" />
         </Button>
-        <h1 className="text-2xl font-bold">All Games</h1>
+        <h1 className="text-2xl font-bold text-white">All Games</h1>
       </div>
 
       <div className="grid grid-cols-3 gap-x-4 gap-y-6">
@@ -31,7 +31,7 @@ export default function GamesPage() {
                 loading="eager"
               />
             </div>
-            <p className="w-full truncate text-sm font-semibold text-foreground">
+            <p className="w-full truncate text-sm font-semibold text-white">
               {game.name}
             </p>
             <Button size="sm" className="h-8 w-full text-xs">

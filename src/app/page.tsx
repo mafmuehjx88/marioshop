@@ -100,7 +100,7 @@ export default function Home() {
                             />
                        ) : <Skeleton className="w-full h-full" />}
                     </div>
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary">{card.title}</h3>
+                    <h3 className="text-sm font-semibold text-white group-hover:text-primary">{card.title}</h3>
                 </Link>
             ))}
         </div>
