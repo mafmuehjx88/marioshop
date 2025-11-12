@@ -1,4 +1,3 @@
-
 "use client";
 
 // import Image from 'next/image'; // No longer using Next/Image

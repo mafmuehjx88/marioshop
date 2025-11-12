@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -38,11 +37,12 @@ export default function DigitalProductPage() {
 
       <Card className="overflow-hidden border-none bg-card">
         {bannerImage ? (
-          <Image
+          <img
             src={bannerImage.imageUrl}
             alt={bannerImage.description}
             width={1200}
             height={400}
+            loading="eager"
             className="aspect-[2.5/1] w-full object-cover"
           />
         ) : null}
@@ -55,12 +55,13 @@ export default function DigitalProductPage() {
             <Card key={product.name} className="overflow-hidden bg-card p-3">
               <div className="flex flex-col items-center gap-3 text-center">
                 <div className="w-24 h-24 rounded-lg overflow-hidden bg-white flex items-center justify-center p-2">
-                    <Image
-                    src={product.image}
-                    alt={product.name}
-                    width={80}
-                    height={80}
-                    className="object-contain"
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      width={80}
+                      height={80}
+                      loading="eager"
+                      className="object-contain"
                     />
                 </div>
                 <p className="font-semibold text-foreground">{product.name}</p>
