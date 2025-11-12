@@ -8,6 +8,8 @@ import { Menu, ShieldCheck } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
 import {
@@ -48,9 +50,11 @@ function AdminSheet() {
                     <ShieldCheck className="h-6 w-6 text-primary" />
                 </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[280px]">
+            <SheetContent side="left" className="w-[280px] p-0">
+                 <SheetHeader className="p-6 pb-0">
+                    <SheetTitle className="text-lg font-semibold text-primary">Admin Panel</SheetTitle>
+                 </SheetHeader>
                  <div className="p-6">
-                    <h2 className="text-lg font-semibold text-primary">Admin Panel</h2>
                     <div className="mt-6 flex flex-col gap-2">
                         {adminNavItems.map(item => (
                             <Button key={item.href} variant="ghost" className="justify-start" asChild>
@@ -75,9 +79,11 @@ function UserSheet() {
                     <Menu className="h-6 w-6" />
                 </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[280px]">
+            <SheetContent side="left" className="w-[280px] p-0">
+                 <SheetHeader className="p-6 pb-0">
+                    <SheetTitle className="text-lg font-semibold text-primary">Menu</SheetTitle>
+                 </SheetHeader>
                  <div className="p-6">
-                    <h2 className="text-lg font-semibold text-primary">Menu</h2>
                     <div className="mt-6 flex flex-col gap-2">
                         {userNavItems.map(item => (
                             <Button key={item.href} variant="ghost" className="justify-start" asChild>

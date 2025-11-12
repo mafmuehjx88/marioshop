@@ -513,9 +513,9 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
         onOpenChange={(isOpen) => !isOpen && setSelectedProduct(null)}
       >
         <DialogContent className="w-[90vw] max-w-sm rounded-xl bg-white p-0 shadow-xl">
-           <DialogHeader className="sr-only">
+           <DialogHeader>
             <DialogTitle>Purchase Item</DialogTitle>
-            <DialogDescription>Complete your purchase</DialogDescription>
+            <DialogDescription className="sr-only">Complete your purchase for {selectedProduct?.name}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 p-5">
             {!hasSufficientBalance && (

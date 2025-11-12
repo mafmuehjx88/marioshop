@@ -8,6 +8,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
 } from '@/components/ui/dialog';
 import { X } from 'lucide-react';
 import { staticImages } from '@/lib/data';
@@ -37,6 +38,7 @@ export default function WelcomePopup() {
       <DialogContent className="max-w-[340px] w-[90vw] bg-white text-black p-0 rounded-lg overflow-hidden">
         <DialogHeader className="sr-only">
             <DialogTitle>Event Announcement</DialogTitle>
+            <DialogDescription>Details about Event Phase 2.</DialogDescription>
         </DialogHeader>
         <button
             onClick={handleClose}

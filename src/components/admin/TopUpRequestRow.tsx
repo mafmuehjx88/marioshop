@@ -134,8 +134,9 @@ export default function TopUpRequestRow({ request }: TopUpRequestRowProps) {
 
       <Dialog open={isImageOpen} onOpenChange={setIsImageOpen}>
         <DialogContent className="max-w-md p-2">
-          <DialogHeader className="sr-only">
+          <DialogHeader>
             <DialogTitle>Screenshot for {request.username}</DialogTitle>
+            <DialogDescription className="sr-only">Viewing top up request screenshot</DialogDescription>
           </DialogHeader>
           <Image
             src={request.screenshotUrl}
