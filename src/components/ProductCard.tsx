@@ -25,7 +25,7 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
 
   return (
     <Card
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-md border border-white bg-card/80 text-card-foreground transition-all duration-300 hover:border-primary hover:bg-muted"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-md border-transparent text-card-foreground transition-all duration-300 hover:bg-gray-100"
       onClick={() => onClick(product)}
     >
       <CardContent className="relative flex flex-1 flex-col justify-start p-2 text-left">
@@ -49,10 +49,10 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
         )}
         
         <div className={cn("flex h-12 flex-col items-center justify-center gap-1 pt-2")}>
-            <p className="text-center text-[11px] font-semibold leading-tight text-foreground flex items-center h-full whitespace-pre-wrap">
+            <p className="text-center text-[11px] font-semibold leading-tight text-black flex items-center h-full whitespace-pre-wrap">
               {product.name}
             </p>
-            <p className="text-xs font-bold text-yellow-500">{displayPrice.toLocaleString()} Ks</p>
+            <p className="text-xs font-bold text-blue-600">{displayPrice.toLocaleString()} Ks</p>
         </div>
       </CardContent>
     </Card>
