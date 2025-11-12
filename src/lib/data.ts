@@ -175,14 +175,14 @@ export const staticImages: StaticImages = {
         imageHint: 'gaming controller'
     },
     'category-other': {
-        imageUrl: 'https://i.ibb.co/d2WXZyv/other-category.jpg',
+        imageUrl: 'https://i.ibb.co/xq7LTZMn/other-architects-logo.jpg',
         description: 'Category image for other products',
-        imageHint: 'social media apps'
+        imageHint: 'logo'
     },
     'category-news': {
-        imageUrl: 'https://i.ibb.co/Hh7n8yW/news-category.jpg',
+        imageUrl: 'https://i.ibb.co/C3wCYFt5/1762946804394.jpg',
         description: 'Category image for game news',
-        imageHint: 'gaming news'
+        imageHint: 'gaming character'
     },
     'carousel-1': {
         imageUrl: 'https://picsum.photos/seed/carousel1/800/450',
@@ -195,3 +195,5 @@ export const staticImages: StaticImages = {
         imageHint: 'new game character'
     }
 }
+
+    
