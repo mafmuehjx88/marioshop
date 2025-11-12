@@ -48,17 +48,17 @@ function TotalOrdersCounter() {
     const orderCount = baseOrderCount + (stats?.totalOrders ?? 0);
 
     return (
-        <Card className="bg-primary border-primary/20">
+        <Card className="bg-primary border-primary/20 text-primary-foreground">
             <CardContent className="p-4 text-center">
-                <h3 className="text-sm font-semibold text-primary-foreground uppercase tracking-wider">
+                <h3 className="text-sm font-semibold uppercase tracking-wider">
                     စုစုပေါင်းအော်ဒါများ
                 </h3>
                 {loading ? (
                     <Skeleton className="h-10 w-24 mx-auto mt-2 bg-primary/50" />
                 ) : (
                     <div className="flex items-center justify-center gap-3 mt-1">
-                        <ShoppingCart className="h-7 w-7 text-primary-foreground" />
-                        <p className="text-4xl font-bold text-primary-foreground">
+                        <ShoppingCart className="h-7 w-7" />
+                        <p className="text-4xl font-bold">
                             {orderCount.toLocaleString()}
                         </p>
                     </div>
@@ -104,12 +104,12 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="space-y-4 rounded-lg bg-white p-4 text-black">
+    <div className="space-y-4 rounded-lg bg-card p-4">
       {/* Total Orders Counter */}
       <TotalOrdersCounter />
 
       {/* Profile Card */}
-      <div className="rounded-lg bg-gray-100 p-4 text-black">
+      <div className="rounded-lg bg-muted p-4">
         <div className="flex items-center gap-4">
           {zenithLogo && (
             <div className="h-16 w-16 flex-shrink-0 rounded-md bg-white p-1">
@@ -132,7 +132,7 @@ export default function ProfilePage() {
                     </Badge>
                 )}
             </div>
-            <p className="text-lg font-semibold text-blue-600">
+            <p className="text-lg font-semibold text-sky-400">
               {userProfile.walletBalance.toLocaleString()} ကျပ်
             </p>
           </div>
@@ -140,16 +140,16 @@ export default function ProfilePage() {
       </div>
 
       {/* Info Card */}
-      <Card className="bg-white text-black">
+      <Card>
         <CardContent className="space-y-4 p-4">
-          <p className="text-center text-sm leading-relaxed text-gray-600">
+          <p className="text-center text-sm leading-relaxed text-muted-foreground">
             မြန်မာစံတော်ချိန် မနက်၉နာရီ မှ ည ၁၀နာရီ အတွင်း ငွေဖြည့်သွင်း
             ဝယ်ယူပါက ၁၅မိနစ် အတွင်းအကောင့်ထဲ ရောက်လာမှာဖြစ်ပါတယ်
             သိလိုသည်များကို ဖုန်းဆက်မေးပါ။(အရေးကြီး မှဆက်ပါ)
             ယုံကြည်စွာဝယ်ယူနိုင်ပါတယ်ဗျ..
           </p>
           <div className="grid grid-cols-1 gap-2">
-            <Button asChild className="border border-gray-300 bg-white text-black hover:bg-gray-100">
+            <Button asChild variant="secondary">
               <a href="tel:09769181524" className="text-base font-semibold">
                  <Phone className="mr-2 h-4 w-4" />
                 09769181524
@@ -172,10 +172,10 @@ export default function ProfilePage() {
       </Card>
 
       {/* Logout Button as a separate card */}
-       <Card className="bg-white">
+       <Card>
         <CardContent className="p-2">
             <Button
-                className="w-full h-11 text-base font-bold bg-green-500 text-white hover:bg-green-600"
+                className="w-full h-11 text-base font-bold bg-green-500 text-primary-foreground hover:bg-green-600"
                 onClick={handleLogout}
                 >
                 <LogOut className="mr-2 h-5 w-5" />

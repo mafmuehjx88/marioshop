@@ -35,7 +35,7 @@ export default function WelcomePopup() {
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="max-w-[340px] w-[90vw] bg-white text-black p-0 rounded-lg overflow-hidden">
+      <DialogContent className="max-w-[340px] w-[90vw] bg-card text-card-foreground p-0 rounded-lg overflow-hidden">
         <DialogHeader className="sr-only">
             <DialogTitle>Event Announcement</DialogTitle>
             <DialogDescription>Details about Event Phase 2.</DialogDescription>
@@ -44,14 +44,14 @@ export default function WelcomePopup() {
             onClick={handleClose}
             className="absolute top-2 right-2 p-1.5 rounded-full bg-black/10 hover:bg-black/20 transition-colors z-10"
         >
-            <X className="h-5 w-5 text-gray-700" />
+            <X className="h-5 w-5 text-gray-300" />
             <span className="sr-only">Close</span>
         </button>
         <div className="p-6 space-y-4 text-center">
-            <h2 className="text-xl font-bold text-black">
+            <h2 className="text-xl font-bold text-foreground">
                 Event Phase 2
             </h2>
-            <p className="text-sm text-black leading-relaxed">
+            <p className="text-sm text-foreground leading-relaxed">
                 Event နေ့ငွေသွင်းတာမစောင့်ချင်ရင် Event နေ့မ ရောက်ခင်ထဲကကြိုထည့်ထားပါ ။ Event လာမှထ ည့်ရင်တော့စောင့်ရမှာပါ ( ငွေကြိုသွင်းထားရင်စောင့်စရာမလိုဘဲ ဘယ်ချိန်ဖြစ်ဖြစ်ထည့်လို့ရပါတယ် )
             </p>
         </div>

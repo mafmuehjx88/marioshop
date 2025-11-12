@@ -108,7 +108,7 @@ export default function Header() {
   
   return (
     <header className={cn(
-        "sticky top-0 z-20 flex h-16 items-center justify-between px-4 bg-[#0088ff]"
+        "sticky top-0 z-20 flex h-16 items-center justify-between px-4 bg-transparent"
     )}>
       {/* Left Section */}
       <div className="flex items-center gap-2">

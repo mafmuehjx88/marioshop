@@ -26,7 +26,7 @@ export default function Footer() {
   
   if (loading) {
     return (
-        <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md bg-[#0088ff]">
+        <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md bg-transparent">
             <div className="flex h-full items-center justify-around">
                 <div className="h-8 w-1/4 animate-pulse rounded-md bg-white/20"></div>
                 <div className="h-8 w-1/4 animate-pulse rounded-md bg-white/20"></div>
@@ -38,7 +38,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md bg-[#0088ff]">
+    <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md bg-transparent">
       <nav className="flex h-full items-center justify-around">
         {navItems.map((item) => {
           const isActive = (pathname === "/" && item.href === "/") || (item.href !== "/" && pathname.startsWith(item.href));
