@@ -14,21 +14,18 @@ const categoryCards = [
     {
         id: 'games',
         title: 'Game',
-        description: 'ဂိမ်းပေါင်းများစွာကို ဝယ်ယူနိုင်ပါပြီ',
         image: staticImages['category-game']?.imageUrl,
         href: '/games', // Updated link to the new games page
     },
     {
         id: 'other',
         title: 'Other',
-        description: 'Application နှင့် အခြားအရာများ',
         image: staticImages['category-other']?.imageUrl,
         href: '/digital-product',
     },
     {
         id: 'news',
         title: 'ဂိမ်းသတင်း',
-        description: 'နောက်ဆုံးရ ဂိမ်းလောကသတင်းများ',
         image: staticImages['category-news']?.imageUrl,
         href: '#', // Will be updated later
     }
@@ -91,23 +88,19 @@ export default function Home() {
         <ImageCarousel />
         
         {/* Category Cards */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-4">
             {categoryCards.map((card) => (
-                 <Link href={card.href} key={card.id}>
-                    <Card className="overflow-hidden border-border transition-transform hover:scale-105">
-                        <div className="relative w-full aspect-square">
-                           {card.image ? (
-                                <img 
-                                    src={card.image}
-                                    alt={card.title}
-                                    className="w-full h-full object-cover"
-                                />
-                           ) : <Skeleton className="w-full h-full" />}
-                            <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-2">
-                                <h3 className="text-white text-sm font-bold">{card.title}</h3>
-                            </div>
-                        </div>
-                    </Card>
+                 <Link href={card.href} key={card.id} className="group flex flex-col items-center text-center gap-2">
+                    <div className="w-full overflow-hidden rounded-lg aspect-square bg-card border border-border shadow-sm transition-transform group-hover:scale-105">
+                       {card.image ? (
+                            <img 
+                                src={card.image}
+                                alt={card.title}
+                                className="w-full h-full object-cover"
+                            />
+                       ) : <Skeleton className="w-full h-full" />}
+                    </div>
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary">{card.title}</h3>
                 </Link>
             ))}
         </div>
