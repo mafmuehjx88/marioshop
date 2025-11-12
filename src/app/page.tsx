@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/AuthContext';
 import { Bell, FileText, ShoppingBag, Wallet } from 'lucide-react';
 import ImageCarousel from '@/components/ImageCarousel';
+import MarqueeText from '@/components/MarqueeText';
 
 const categoryCards = [
     {
@@ -60,6 +61,9 @@ export default function Home() {
             </CardContent>
         </Card>
 
+        {/* Marquee Text */}
+        <MarqueeText />
+
         {/* Quick Action Buttons */}
         <div className="grid grid-cols-2 gap-4">
              <Button variant="secondary" className="h-14 flex-col gap-1" asChild>
@@ -77,10 +81,10 @@ export default function Home() {
         </div>
         
         {/* Info Card */}
-        <Card className="bg-gradient-to-r from-primary to-blue-600">
-            <CardContent className="p-4 text-center text-primary-foreground">
-                <h3 className="text-lg font-bold">AT Game Store</h3>
-                <p className="text-sm">ယုံကြည်စိတ်ချစွာဖြင့် 24/7 ဝန်ဆောင်မှု</p>
+        <Card className="bg-gradient-to-r from-blue-500 to-cyan-500">
+            <CardContent className="p-3 text-center text-primary-foreground">
+                <h3 className="text-base font-bold">AT Game Store</h3>
+                <p className="text-xs">ယုံကြည်စိတ်ချစွာဖြင့် 24/7 ဝန်ဆောင်မှု</p>
             </CardContent>
         </Card>
 
