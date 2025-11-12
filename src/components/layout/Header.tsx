@@ -24,6 +24,7 @@ import {
     Shield,
     Info
 } from "lucide-react";
+import { cn } from '@/lib/utils';
 
 const adminNavItems = [
     { title: "All Orders", href: "/admin/orders", icon: ShoppingBag },
@@ -51,10 +52,11 @@ function AdminSheet() {
                 </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[280px] p-0">
-                 <SheetHeader className="p-6 pb-0">
-                    <SheetTitle className="text-lg font-semibold text-primary">Admin Panel</SheetTitle>
+                 <SheetHeader className="p-6 pb-0 sr-only">
+                    <SheetTitle>Admin Panel</SheetTitle>
                  </SheetHeader>
                  <div className="p-6">
+                    <h2 className="text-lg font-semibold text-primary">Admin Panel</h2>
                     <div className="mt-6 flex flex-col gap-2">
                         {adminNavItems.map(item => (
                             <Button key={item.href} variant="ghost" className="justify-start" asChild>
@@ -80,10 +82,11 @@ function UserSheet() {
                 </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[280px] p-0">
-                 <SheetHeader className="p-6 pb-0">
-                    <SheetTitle className="text-lg font-semibold text-primary">Menu</SheetTitle>
+                 <SheetHeader className="p-6 pb-0 sr-only">
+                    <SheetTitle>Menu</SheetTitle>
                  </SheetHeader>
                  <div className="p-6">
+                    <h2 className="text-lg font-semibold text-primary">Menu</h2>
                     <div className="mt-6 flex flex-col gap-2">
                         {userNavItems.map(item => (
                             <Button key={item.href} variant="ghost" className="justify-start" asChild>
@@ -104,7 +107,10 @@ export default function Header() {
   const { user, isAdmin } = useAuth();
   
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between bg-background px-4">
+    <header className={cn(
+        "sticky top-0 z-20 flex h-16 items-center justify-between px-4",
+        "bg-card/80 backdrop-blur-lg border-b border-border"
+    )}>
       {/* Left Section */}
       <div className="flex items-center gap-2">
         { user && <UserSheet /> }

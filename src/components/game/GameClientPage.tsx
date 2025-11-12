@@ -324,11 +324,11 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
 
     if (products.length === 0) {
         return (
-            <div className="flex h-[40vh] flex-col items-center justify-center space-y-4 text-center text-white">
-                <ShoppingBag className="h-16 w-16 text-white/50" strokeWidth={1} />
+            <div className="flex h-[40vh] flex-col items-center justify-center space-y-4 text-center text-foreground">
+                <ShoppingBag className="h-16 w-16 text-muted-foreground/50" strokeWidth={1} />
                 <h2 className="text-xl font-bold">Coming Soon</h2>
-                <p className="text-white/70">There are no items available for this game yet.</p>
-                 <Button variant="outline" onClick={() => router.back()} className="bg-transparent text-white border-white/50 hover:bg-white/10 hover:text-white">
+                <p className="text-muted-foreground">There are no items available for this game yet.</p>
+                 <Button variant="outline" onClick={() => router.back()}>
                     Go Back
                 </Button>
             </div>
@@ -467,11 +467,11 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
     if (game.id !== 'mlbb' && game.id !== 'pubg') return null;
 
     return (
-        <div className="flex h-10 items-center rounded-md bg-gray-100 px-3 text-sm">
+        <div className="flex h-10 items-center rounded-md bg-muted px-3 text-sm">
             {isCheckingPlayer ? (
                 <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-gray-500" />
-                    <span className="text-gray-500">Checking player...</span>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-muted-foreground" />
+                    <span className="text-muted-foreground">Checking player...</span>
                 </>
             ) : playerName ? (
                 <>
@@ -485,8 +485,8 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
                 </>
             ) : (
                  <>
-                   <Info className="mr-2 h-4 w-4 text-gray-500" />
-                   <span className="text-gray-500">Enter ID to verify name</span>
+                   <Info className="mr-2 h-4 w-4 text-muted-foreground" />
+                   <span className="text-muted-foreground">Enter ID to verify name</span>
                 </>
             )}
         </div>
@@ -512,19 +512,19 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
         open={!!selectedProduct}
         onOpenChange={(isOpen) => !isOpen && setSelectedProduct(null)}
       >
-        <DialogContent className="w-[90vw] max-w-sm rounded-xl bg-white p-0 shadow-xl">
-           <DialogHeader>
+        <DialogContent className="w-[90vw] max-w-sm rounded-xl bg-background p-0 shadow-xl">
+           <DialogHeader className="sr-only">
             <DialogTitle>Purchase Item</DialogTitle>
-            <DialogDescription className="sr-only">Complete your purchase for {selectedProduct?.name}</DialogDescription>
+            <DialogDescription>Complete your purchase for {selectedProduct?.name}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 p-5">
             {!hasSufficientBalance && (
-              <div className="rounded-lg border-l-4 border-[#DC2626] bg-[#FEE2E2] p-3 text-sm text-[#B91C1C]">
+              <div className="rounded-lg border-l-4 border-destructive bg-destructive/10 p-3 text-sm text-destructive-foreground">
                 <p className="font-bold">ငွေလက်ကျန်မလုံလောက်ပါ</p>
                 <p>ဝယ်ယူမှုပြုလုပ်ရန် သင့် Wallet ထဲတွင် ငွေဖြည့်သွင်းပါ။{' '}
                   <Button
                     variant="link"
-                    className="h-auto p-0 text-[#B91C1C]"
+                    className="h-auto p-0 text-destructive-foreground"
                     onClick={() => router.push('/wallet')}
                   >
                     ဖြည့်ရန်သွားမည်
@@ -533,12 +533,12 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
               </div>
             )}
             
-            <h3 className="font-bold text-base text-[#111827]">Account Info</h3>
+            <h3 className="font-bold text-base text-foreground">Account Info</h3>
 
             <div className="space-y-2.5">
                <div className="relative">
                   <Input
-                    className="h-10 rounded-md border-[#E5E7EB] bg-gray-100 text-black pr-10"
+                    className="h-10 rounded-md"
                     value={userProfile?.username || ''}
                     readOnly
                     disabled
@@ -553,7 +553,7 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
               <div className="flex gap-2.5">
                 {game.needsUserIdentifier && (
                     <Input
-                        className="h-10 rounded-md border-[#E5E7EB]"
+                        className="h-10 rounded-md"
                         value={userGameId}
                         onChange={(e) => setUserGameId(e.target.value)}
                         placeholder={game.userIdentifierLabel || 'User ID'}
@@ -563,7 +563,7 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
                 )}
                 {game.needsServerId && (
                   <Input
-                    className="h-10 w-24 rounded-md border-[#E5E7EB]"
+                    className="h-10 w-24 rounded-md"
                     value={userServerId}
                     onChange={(e) => setUserServerId(e.target.value)}
                     placeholder="Server ID"
@@ -577,9 +577,9 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
             {renderPlayerCheck()}
 
 
-            <div className="flex h-[45px] items-center justify-between rounded-md bg-[#F3F4F6] p-2.5 text-sm">
-                <span className="text-[#111827]">{selectedProduct?.name}{isQuantityChangable ? ` (x${quantity})` : ''}</span>
-                <span className="font-bold text-[#111827]">{finalPrice.toLocaleString()} Ks</span>
+            <div className="flex h-[45px] items-center justify-between rounded-md bg-muted p-2.5 text-sm">
+                <span className="text-foreground">{selectedProduct?.name}{isQuantityChangable ? ` (x${quantity})` : ''}</span>
+                <span className="font-bold text-foreground">{finalPrice.toLocaleString()} Ks</span>
             </div>
 
             {isQuantityChangable && (
@@ -593,7 +593,7 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
                   <Minus className="h-4 w-4" />
                 </Button>
                 <Input
-                  className="h-9 w-16 rounded-md border-[#D1D5DB] text-center"
+                  className="h-9 w-16 rounded-md text-center"
                   value={quantity}
                   readOnly
                 />
@@ -608,35 +608,35 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
               </div>
             )}
             
-            <div className="flex h-[45px] items-center rounded-md border-l-4 border-[#3B82F6] bg-[#DBEAFE] p-3 text-sm">
-               <Info className="mr-2 h-4 w-4 text-[#3B82F6]" />
-               <span className="text-gray-600">Your Balance:</span>
-               <span className="ml-1 font-semibold text-gray-800">{userProfile?.walletBalance.toLocaleString() ?? 0} Ks</span>
+            <div className="flex h-[45px] items-center rounded-md border-l-4 border-primary bg-primary/10 p-3 text-sm">
+               <Info className="mr-2 h-4 w-4 text-primary" />
+               <span className="text-muted-foreground">Your Balance:</span>
+               <span className="ml-1 font-semibold text-foreground">{userProfile?.walletBalance.toLocaleString() ?? 0} Ks</span>
             </div>
 
             <p className="text-center text-sm font-semibold text-red-600">
               {getDialogMessage()}
             </p>
 
-            <div className="flex justify-between text-lg font-bold text-[#111827]">
+            <div className="flex justify-between text-lg font-bold text-foreground">
               <span>Total</span>
               <span>{finalPrice.toLocaleString()} Ks</span>
             </div>
             
           </div>
-          <div className="flex gap-2.5 bg-gray-50 px-5 py-3">
+          <div className="flex gap-2.5 bg-muted/50 px-5 py-3">
             <Button
               variant="outline"
               onClick={() => setSelectedProduct(null)}
               disabled={isPurchasing}
-              className="h-[42px] w-full rounded-md border-[#D1D5DB] bg-white text-sm font-bold text-[#111827]"
+              className="h-[42px] w-full rounded-md text-sm font-bold"
             >
               မဝယ်သေးပါ
             </Button>
             <Button
               onClick={handlePurchase}
               disabled={isPurchaseButtonDisabled}
-              className="h-[42px] w-full rounded-md bg-[#10B981] text-sm font-bold text-white hover:bg-green-600"
+              className="h-[42px] w-full rounded-md bg-primary text-sm font-bold text-primary-foreground hover:bg-primary/90"
             >
               {isPurchasing && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

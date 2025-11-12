@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 40% 98%;
     --foreground: 224 71.4% 4.1%;
 
-    --card: 0 0% 100%;
+    --card: 210 40% 94%;
     --card-foreground: 224 71.4% 4.1%;
 
     --popover: 0 0% 100%;
@@ -16,20 +16,20 @@
     --primary: 210 100% 56%; /* Bright Blue */
     --primary-foreground: 0 0% 100%; /* White */
 
-    --secondary: 220 14.3% 95.9%;
+    --secondary: 210 40% 90%;
     --secondary-foreground: 222.2 47.4% 11.2%;
 
-    --muted: 220 14.3% 95.9%;
+    --muted: 210 40% 90%;
     --muted-foreground: 220 8.9% 46.1%;
     
-    --accent: 220 14.3% 95.9%;
+    --accent: 210 40% 88%;
     --accent-foreground: 222.2 47.4% 11.2%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
+    --border: 210 40% 85%;
+    --input: 210 40% 92%;
     --ring: 210 100% 56%;
 
     --radius: 0.5rem;
@@ -71,7 +71,7 @@
     @apply border-border;
   }
   body {
-    @apply text-foreground;
-    background: radial-gradient(circle, #F0FCFF 0%, #80D7FF 100%);
+    @apply bg-background text-foreground;
+    background: radial-gradient(circle, #F0FCFF 0%, #A0E9FF 100%);
   }
 }
