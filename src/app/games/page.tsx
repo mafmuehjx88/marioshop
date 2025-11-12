@@ -20,26 +20,28 @@ export default function GamesPage() {
         <h1 className="text-2xl font-bold">All Games</h1>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-4 gap-3">
         {games.map((game) => (
           <Link href={`/games/${game.id}`} key={game.id} className="group">
-            <Card className="overflow-hidden transition-transform duration-300 group-hover:scale-105 group-hover:shadow-lg">
-              <CardContent className="p-0">
-                <div className="relative aspect-[4/5] w-full">
+            <Card className="overflow-hidden bg-card p-2 transition-transform duration-300 group-hover:scale-105 group-hover:shadow-lg">
+              <div className="flex flex-col gap-2">
+                <div className="relative aspect-square w-full">
                   <img
                     src={game.image}
                     alt={game.name}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full rounded-md object-cover"
                     loading="eager"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 p-3">
-                    <h3 className="font-bold text-white shadow-black text-shadow-lg">
-                      {game.name}
-                    </h3>
-                  </div>
                 </div>
-              </CardContent>
+                <div className="flex flex-col items-center gap-1.5">
+                   <p className="w-full truncate text-center text-xs font-semibold text-foreground">
+                    {game.name}
+                  </p>
+                  <Button size="sm" className="h-7 w-full text-xs">
+                    BUY NOW
+                  </Button>
+                </div>
+              </div>
             </Card>
           </Link>
         ))}
