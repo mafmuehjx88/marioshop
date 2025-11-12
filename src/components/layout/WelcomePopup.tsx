@@ -46,10 +46,10 @@ export default function WelcomePopup() {
             <span className="sr-only">Close</span>
         </button>
         <div className="p-6 space-y-4 text-center">
-            <h2 className="text-xl font-bold text-gray-800">
+            <h2 className="text-xl font-bold text-black">
                 Event Phase 2
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed">
+            <p className="text-sm text-black leading-relaxed">
                 Event နေ့ငွေသွင်းတာမစောင့်ချင်ရင် Event နေ့မ ရောက်ခင်ထဲကကြိုထည့်ထားပါ ။ Event လာမှထ ည့်ရင်တော့စောင့်ရမှာပါ ( ငွေကြိုသွင်းထားရင်စောင့်စရာမလိုဘဲ ဘယ်ချိန်ဖြစ်ဖြစ်ထည့်လို့ရပါတယ် )
             </p>
         </div>
@@ -60,7 +60,7 @@ export default function WelcomePopup() {
                     alt={eventImage.description}
                     width={400}
                     height={500}
-                    className="w-full h-auto object-cover rounded-md"
+                    className="w-full h-auto object-cover rounded-md aspect-[4/5]"
                     data-ai-hint={eventImage.imageHint}
                 />
             </div>

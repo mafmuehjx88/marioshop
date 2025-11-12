@@ -51,7 +51,6 @@ export const products: Product[] = [
   { id: 'pubg-660uc', gameId: 'pubg', name: '660 UC', category: 'UC', price: 40000, vipPrice: 38900, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-720uc', gameId: 'pubg', name: '720 UC', category: 'UC', price: 45000, vipPrice: 43590, image: 'https://i.ibb.co/hFxsWsVs/660-PUBG-UC.png' },
   { id: 'pubg-1800uc', gameId: 'pubg', name: '1800 UC', category: 'UC', price: 101000, vipPrice: 99500, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
-  { id: 'pubg-3850uc', gameId: 'pubg', name: '3850 UC', category: 'UC', price: 300000, vipPrice: 196124, image: 'https://i.ibb.co/8DW7Hp5L/3850-PUBG-UC.png' },
   { id: 'pubg-8100uc', gameId: 'pubg', name: '8100 UC', category: 'UC', price: 399000, vipPrice: 385249, image: 'https://i.ibb.co/KjqwNXDG/8100-PUBG-UC.png' },
 
   // HOK - New products with new images - CORRECTED
@@ -161,9 +160,9 @@ export const staticImages: StaticImages = {
         imageHint: `app tutorial`
     },
     'event-popup': {
-        imageUrl: 'https://i.ibb.co/TDbPj6q/New-Project-97-1-F34-A05.png',
-        description: 'Event popup image',
-        imageHint: 'game character'
+        imageUrl: 'https://i.ibb.co/rKMrG7Pc/New-Project-98-9533-A07.png',
+        description: 'Event popup image with new design',
+        imageHint: 'game event poster'
     },
     'popup-logo': {
         imageUrl: 'https://i.ibb.co/hCKjD0s/zenith-harrai-shop-logo.png',
@@ -171,5 +170,3 @@ export const staticImages: StaticImages = {
         imageHint: 'shop logo'
     }
 }
-
-    
