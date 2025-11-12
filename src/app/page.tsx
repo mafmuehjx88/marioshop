@@ -1,116 +1,112 @@
 "use client";
 
-// import Image from 'next/image'; // No longer using Next/Image
 import Link from 'next/link';
-import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { games as allGames, staticImages } from '@/lib/data';
-import type { Game } from '@/lib/types';
+import { Card, CardContent } from '@/components/ui/card';
+import { staticImages } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/AuthContext';
-import MarqueeText from '@/components/MarqueeText';
-import { ShieldCheck, UserCheck } from 'lucide-react';
+import { Bell, FileText, ShoppingBag, Wallet } from 'lucide-react';
 
+const categoryCards = [
+    {
+        id: 'games',
+        title: 'Game',
+        description: 'ဂိမ်းပေါင်းများစွာကို ဝယ်ယူနိုင်ပါပြီ',
+        image: staticImages['category-game']?.imageUrl,
+        href: '#', // Will be updated later
+    },
+    {
+        id: 'other',
+        title: 'Other',
+        description: 'Application နှင့် အခြားအရာများ',
+        image: staticImages['category-other']?.imageUrl,
+        href: '/digital-product',
+    },
+    {
+        id: 'news',
+        title: 'ဂိမ်းသတင်း',
+        description: 'နောက်ဆုံးရ ဂိမ်းလောကသတင်းများ',
+        image: staticImages['category-news']?.imageUrl,
+        href: '#', // Will be updated later
+    }
+]
 
 export default function Home() {
-  const { isAdmin } = useAuth();
-  const bannerImage = staticImages['banner'];
-
-  // Start with games, excluding ones that will be handled specially
-  const displayGames: (Game | { id: string, name: string, image: string })[] = [
-    ...allGames.filter(g => g.id !== 'telegram' && g.id !== 'tiktok')
-  ];
-
-  // Add the generic "Digital Product" card
-  displayGames.push({ id: 'digital-product', name: 'Digital Product', image: 'https://i.ibb.co/wFmXwwNg/zproduct.jpg' });
-  
-  // Add the "Game Account" card
-  displayGames.push({ id: 'game-account', name: 'Game Account', image: 'https://i.ibb.co/cXSttfXb/accountl.png' });
-  
+  const { userProfile, loading } = useAuth();
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden border-none rounded-lg">
-        {bannerImage ? (
-          <img
-            src={bannerImage.imageUrl}
-            alt={bannerImage.description}
-            width={1200}
-            height={400}
-            loading="eager"
-            className="aspect-[2.5/1] w-full object-cover"
-            data-ai-hint={bannerImage.imageHint}
-          />
-        ) : (
-          <Skeleton className="aspect-[2.5/1] w-full" />
-        )}
-      </Card>
+        {/* Wallet Balance Card */}
+        <Card className="bg-card">
+            <CardContent className="p-4">
+                <div className='flex items-center justify-between'>
+                    <div className='space-y-1'>
+                        <p className="text-sm text-muted-foreground">လက်ကျန်ငွေ</p>
+                        {loading ? (
+                            <Skeleton className="h-8 w-32" />
+                        ) : (
+                            <p className="text-2xl font-bold text-primary">
+                                {userProfile?.walletBalance.toLocaleString() ?? 0} Ks
+                            </p>
+                        )}
+                    </div>
+                    <Button asChild>
+                        <Link href="/wallet">
+                            <Wallet className="mr-2 h-4 w-4"/>
+                            ငွေဖြည့်မည်
+                        </Link>
+                    </Button>
+                </div>
+            </CardContent>
+        </Card>
 
-       {isAdmin && (
-        <Button variant="secondary" className="w-full justify-center gap-2" asChild>
-          <Link href="/admin">
-            <ShieldCheck className="h-5 w-5" />
-            Admin Panel
-          </Link>
-        </Button>
-      )}
-
-      <div className="flex justify-center">
-        <Button variant="secondary" className="border border-primary/20 bg-card hover:bg-accent" asChild>
-            <a href="https://pizzoshop.com/mlchecker" target="_blank" rel="noopener noreferrer">
-                <UserCheck className="mr-2 h-5 w-5 text-primary" />
-                <span className="font-bold">MLBB Server Check</span>
-            </a>
-        </Button>
-      </div>
-      
-      <MarqueeText />
-
-      <div>
-        <h2 className="mb-4 text-center text-xl font-bold uppercase text-white">Our Products</h2>
-        <div className="grid grid-cols-3 gap-4">
-          {displayGames.map((game) => {
-              const isDigitalProduct = game.id === 'digital-product';
-              const isGameAccount = game.id === 'game-account';
-              
-              let href = `/games/${game.id}`;
-              if (isDigitalProduct) {
-                href = '/digital-product';
-              } else if (isGameAccount) {
-                // You can set a specific link for Game Account or use a placeholder
-                href = '#'; // Or a new page like '/game-accounts'
-              }
-              
-              return (
-                <Link key={game.id} href={href} className="group text-center">
-                  <Card className="overflow-hidden transition-transform group-hover:scale-105 rounded-lg border-2 border-transparent group-hover:border-primary bg-secondary">
-                    <img
-                      src={game.image}
-                      alt={game.name}
-                      width={400}
-                      height={400}
-                      loading="eager"
-                      className="aspect-square w-full object-cover"
-                    />
-                  </Card>
-                  <p className="mt-2 text-xs font-semibold text-primary">
-                    {game.name}
-                  </p>
+        {/* Quick Action Buttons */}
+        <div className="grid grid-cols-2 gap-4">
+             <Button variant="secondary" className="h-14 flex-col gap-1" asChild>
+                <Link href="/notifications">
+                    <Bell />
+                    <span>မက်ဆေ့များ</span>
                 </Link>
-              )
-          })}
+             </Button>
+             <Button variant="secondary" className="h-14 flex-col gap-1" asChild>
+                <Link href="/orders">
+                    <FileText />
+                    <span>အော်ဒါများ</span>
+                </Link>
+             </Button>
         </div>
-      </div>
-       <div className="text-center text-xs text-muted-foreground space-x-4 pt-4">
-        <Link href="/terms" className="hover:text-primary hover:underline">
-            Terms & Conditions
-        </Link>
-        <span>&bull;</span>
-        <Link href="/privacy" className="hover:text-primary hover:underline">
-            Privacy Policy
-        </Link>
-      </div>
+        
+        {/* Info Card */}
+        <Card className="bg-gradient-to-r from-primary to-blue-600">
+            <CardContent className="p-4 text-center text-primary-foreground">
+                <h3 className="text-lg font-bold">AT Game Store</h3>
+                <p className="text-sm">ယုံကြည်စိတ်ချစွာဖြင့် 24/7 ဝန်ဆောင်မှု</p>
+            </CardContent>
+        </Card>
+        
+        {/* Category Cards */}
+        <div className="space-y-4">
+            {categoryCards.map((card) => (
+                 <Link href={card.href} key={card.id}>
+                    <Card className="overflow-hidden border-border transition-transform hover:scale-[1.02]">
+                        <div className="relative h-28 w-full">
+                           {card.image ? (
+                                <img 
+                                    src={card.image}
+                                    alt={card.title}
+                                    className="w-full h-full object-cover"
+                                />
+                           ) : <Skeleton className="w-full h-full" />}
+                            <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-4">
+                                <h3 className="text-white text-lg font-bold">{card.title}</h3>
+                                <p className="text-white/80 text-xs">{card.description}</p>
+                            </div>
+                        </div>
+                    </Card>
+                </Link>
+            ))}
+        </div>
     </div>
   );
 }

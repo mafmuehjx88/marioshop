@@ -4,64 +4,64 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%; /* Black */
-    --foreground: 210 40% 98%; /* White */
+    --background: 216 33% 12%; /* Dark Blue */
+    --foreground: 0 0% 100%; /* White */
 
-    --card: 0 0% 8%; /* Near Black for cards, headers, footers */
-    --card-foreground: 210 40% 98%;
+    --card: 216 33% 17%; /* Slightly Lighter Blue */
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 0%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 216 33% 12%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 84 93% 54%; /* Bright Green */
-    --primary-foreground: 0 0% 0%; /* Black for text on green buttons */
+    --primary: 210 100% 56%; /* Bright Blue */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 216 33% 25%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 216 33% 25%;
+    --muted-foreground: 216 15% 65%;
 
-    --accent: 84 93% 54%; /* Bright Green */
-    --accent-foreground: 0 0% 0%;
+    --accent: 142 76% 50%; /* Bright Green */
+    --accent-foreground: 0 0% 0%; /* Black for text on green */
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 84 93% 54%; /* Bright Green */
+    --border: 216 33% 30%;
+    --input: 216 33% 30%;
+    --ring: 210 100% 56%; /* Bright Blue */
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 0 0% 0%; /* Black */
-    --foreground: 210 20% 98%; /* White */
+    --background: 216 33% 12%; /* Dark Blue */
+    --foreground: 0 0% 100%; /* White */
     
-    --card: 0 0% 8%; /* Near Black for cards, headers, footers */
-    --card-foreground: 210 20% 98%;
+    --card: 216 33% 17%; /* Slightly Lighter Blue */
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 0%;
-    --popover-foreground: 210 20% 98%;
+    --popover: 216 33% 12%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 84 93% 54%; /* Bright Green */
-    --primary-foreground: 0 0% 0%;
+    --primary: 210 100% 56%; /* Bright Blue */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
+    --secondary: 216 33% 25%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
+    --muted: 216 33% 25%;
+    --muted-foreground: 216 15% 65%;
 
-    --accent: 84 93% 54%; /* Bright Green */
-    --accent-foreground: 0 0% 0%;
+    --accent: 142 76% 50%; /* Bright Green */
+    --accent-foreground: 0 0% 0%; /* Black for text on green */
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 84 93% 54%; /* Bright Green */
+    --border: 216 33% 30%;
+    --input: 216 33% 30%;
+    --ring: 210 100% 56%; /* Bright Blue */
   }
 }
 

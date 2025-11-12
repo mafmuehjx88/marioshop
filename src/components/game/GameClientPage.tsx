@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -308,7 +309,7 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
       if (selectedProduct.category === 'Views' || selectedProduct.category === 'Likes') {
         return 'တိုးမဲ့ vd link သာထည့်ပေးပါ။ private accမရပါဘူး။ Official မဟုတ်တာမလို့ တက်မတက် လုံးဝအာမမခံပါဘူးဗျ။';
       }
-      if (selectedProduct.category === 'Promote' || (selectedProduct.category === 'Followers' && selectedProduct.name.includes('$')) {
+      if (selectedProduct.category === 'Promote' || (selectedProduct.category === 'Followers' && selectedProduct.name.includes('$'))) {
         return 'တကယ်မြန်မာနိုင်ငံက လူတွေမြင်ရအောင် Official Boostလုပ်တာပဲဖြစ်ပါတယ်။ Boost orderတင်တဲ့အခါ တိုးမဲ့ Vd linkပဲပို့ပေးပါ။ Orderတင်ပြီးတာနဲ့ ဒီ Acc ကိုစာပို့ပေးပါ - @mario_official_2079';
       }
        if (selectedProduct.category === 'Followers' && !selectedProduct.name.includes('$')) {

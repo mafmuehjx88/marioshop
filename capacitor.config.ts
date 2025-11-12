@@ -2,8 +2,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.atgamehub.app',
-  appName: 'AT Game HUB',
+  appId: 'com.atgamestore.app',
+  appName: 'AT Game Store',
   webDir: 'out',
   server: {
     androidScheme: 'https',

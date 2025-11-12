@@ -8,8 +8,9 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 
 const navItems = [
-  { href: "/", icon: ShoppingCart, label: "Shop" },
+  { href: "/", icon: Home, label: "Home" },
   { href: "/orders", icon: ClipboardList, label: "Order" },
+  { href: "/wallet", icon: Wallet, label: "Wallet" },
   { href: "/profile", icon: UserCircle, label: "Account" },
 ];
 
@@ -30,6 +31,7 @@ export default function Footer() {
                 <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted"></div>
                 <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted"></div>
                 <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted"></div>
+                <div className="h-8 w-1/4 animate-pulse rounded-md bg-muted"></div>
             </div>
         </footer>
     )
@@ -39,10 +41,6 @@ export default function Footer() {
     <footer className="fixed bottom-0 left-0 right-0 z-20 mx-auto h-16 w-full max-w-md border-t border-border/20 bg-card">
       <nav className="flex h-full items-center justify-around">
         {navItems.map((item) => {
-          // If user is not logged in, only show Home and Profile
-          if (!user && item.href !== "/" && item.href !== "/profile") {
-            return null;
-          }
           const isActive = (pathname === "/" && item.href === "/") || (item.href !== "/" && pathname.startsWith(item.href));
           return (
             <Link
@@ -54,7 +52,7 @@ export default function Footer() {
               )}
             >
               <item.icon className="h-6 w-6" />
-              <span className="font-bold">{item.label}</span>
+              <span className="font-semibold">{item.label}</span>
             </Link>
           );
         })}

@@ -8,7 +8,7 @@ export default function LoginPage() {
     // No need for loading or user checks here.
     return (
       <div className="flex min-h-full flex-col items-center justify-center">
-        <h1 className="text-3xl font-bold text-primary mb-8">AT Game HUB</h1>
+        <h1 className="text-3xl font-bold text-primary mb-8">AT Game Store</h1>
         <div className="w-full max-w-sm space-y-6">
           <div>
             <h2 className="text-center text-lg font-bold tracking-tight text-foreground">

@@ -168,5 +168,20 @@ export const staticImages: StaticImages = {
         imageUrl: 'https://i.ibb.co/hCKjD0s/zenith-harrai-shop-logo.png',
         description: 'AT Game Store logo for the welcome popup',
         imageHint: 'shop logo'
+    },
+    'category-game': {
+        imageUrl: 'https://i.ibb.co/7jZLL3k/game-category.jpg',
+        description: 'Category image for games',
+        imageHint: 'gaming montage'
+    },
+    'category-other': {
+        imageUrl: 'https://i.ibb.co/d2WXZyv/other-category.jpg',
+        description: 'Category image for other products',
+        imageHint: 'social media apps'
+    },
+    'category-news': {
+        imageUrl: 'https://i.ibb.co/Hh7n8yW/news-category.jpg',
+        description: 'Category image for game news',
+        imageHint: 'gaming news'
     }
 }
