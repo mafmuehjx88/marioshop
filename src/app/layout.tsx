@@ -14,6 +14,7 @@ import LoadingScreen from "@/components/layout/LoadingScreen";
 import { useState } from "react";
 import OfflineIndicator from "@/components/layout/OfflineIndicator";
 import WelcomePopup from "@/components/layout/WelcomePopup";
+import Link from "next/link";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -38,7 +39,16 @@ function AppContent({ children }: { children: React.ReactNode }) {
       <WelcomePopup />
       <OfflineIndicator isOnline={isOnline} />
       {!isAuthPage && <Header />}
-      <main className="flex-1 px-4 pb-24 pt-6">{children}</main>
+      <main className="flex-1 px-4 pb-24 pt-6">
+        {children}
+        {!isAuthPage && (
+            <div className="mt-8 text-center text-xs text-white/80">
+                <Link href="/privacy" className="underline hover:text-white">Privacy Policy</Link>
+                <span className="mx-2">|</span>
+                <Link href="/terms" className="underline hover:text-white">Terms & Conditions</Link>
+            </div>
+        )}
+        </main>
       {!isAuthPage && <Footer />}
     </div>
   );
