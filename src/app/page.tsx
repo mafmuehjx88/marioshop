@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -86,11 +87,11 @@ export default function Home() {
         </Card>
         
         {/* Category Cards */}
-        <div className="space-y-4">
+        <div className="grid grid-cols-3 gap-3">
             {categoryCards.map((card) => (
                  <Link href={card.href} key={card.id}>
-                    <Card className="overflow-hidden border-border transition-transform hover:scale-[1.02]">
-                        <div className="relative h-28 w-full">
+                    <Card className="overflow-hidden border-border transition-transform hover:scale-105">
+                        <div className="relative w-full aspect-square">
                            {card.image ? (
                                 <img 
                                     src={card.image}
@@ -98,9 +99,9 @@ export default function Home() {
                                     className="w-full h-full object-cover"
                                 />
                            ) : <Skeleton className="w-full h-full" />}
-                            <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-4">
-                                <h3 className="text-white text-lg font-bold">{card.title}</h3>
-                                <p className="text-white/80 text-xs">{card.description}</p>
+                            <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-2">
+                                <h3 className="text-white text-sm font-bold">{card.title}</h3>
+                                <p className="text-white/80 text-[10px] leading-tight">{card.description}</p>
                             </div>
                         </div>
                     </Card>
