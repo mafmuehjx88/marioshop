@@ -15,7 +15,7 @@ const categoryCards = [
         title: 'Game',
         description: 'ဂိမ်းပေါင်းများစွာကို ဝယ်ယူနိုင်ပါပြီ',
         image: staticImages['category-game']?.imageUrl,
-        href: '#', // Will be updated later
+        href: '/games', // Updated link to the new games page
     },
     {
         id: 'other',

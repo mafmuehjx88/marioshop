@@ -1,9 +1,8 @@
+
 'use client';
 
-import Image from 'next/image';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { staticImages } from '@/lib/data';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -24,7 +23,6 @@ const digitalProducts = [
 
 export default function DigitalProductPage() {
   const router = useRouter();
-  const bannerImage = staticImages['banner'];
 
   return (
     <div className="space-y-6">
@@ -32,24 +30,10 @@ export default function DigitalProductPage() {
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
           <ArrowLeft />
         </Button>
-        <h1 className="text-2xl font-bold">AT Game Store</h1>
+        <h1 className="text-2xl font-bold">Our Products</h1>
       </div>
 
-      <Card className="overflow-hidden border-none bg-card">
-        {bannerImage ? (
-          <img
-            src={bannerImage.imageUrl}
-            alt={bannerImage.description}
-            width={1200}
-            height={400}
-            loading="eager"
-            className="aspect-[2.5/1] w-full object-cover"
-          />
-        ) : null}
-      </Card>
-      
       <div className="space-y-4">
-        <h2 className="text-center text-xl font-bold text-foreground">OUR PRODUCTS</h2>
         <div className="grid grid-cols-2 gap-4">
           {digitalProducts.map((product) => (
             <Card key={product.name} className="overflow-hidden bg-card p-3">
