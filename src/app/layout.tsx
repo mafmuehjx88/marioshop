@@ -33,7 +33,7 @@ function AppContent({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className="relative mx-auto flex min-h-screen w-full max-w-md flex-col bg-background"
+      className="relative mx-auto flex min-h-screen w-full max-w-md flex-col bg-transparent"
     >
       <WelcomePopup />
       <OfflineIndicator isOnline={isOnline} />
@@ -51,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn("font-sans antialiased bg-muted", poppins.variable)}>
+      <body className={cn("font-sans antialiased", poppins.variable)}>
         <AuthProvider>
           <AppContent>{children}</AppContent>
           <Toaster />
