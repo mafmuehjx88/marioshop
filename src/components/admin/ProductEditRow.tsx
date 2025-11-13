@@ -15,8 +15,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Upload } from 'lucide-react';
 import { updateProductData } from '@/lib/actions';
+import Image from 'next/image';
 
 interface ProductEditRowProps {
   product: Product;
@@ -29,9 +30,22 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
   const { toast } = useToast();
 
   const [name, setName] = useState(product.name);
+  const [category, setCategory] = useState(product.category);
   const [price, setPrice] = useState(product.price.toString());
   const [vipPrice, setVipPrice] = useState(product.vipPrice?.toString() ?? '');
-  const [image, setImage] = useState(product.image);
+  const [imageBase64, setImageBase64] = useState(product.image);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImageBase64(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
 
   const handleSaveChanges = async (type: 'price' | 'image') => {
     setIsUpdating(true);
@@ -52,9 +66,9 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
                 setIsUpdating(false);
                 return;
             }
-            productUpdate = { id: product.id, name, price: parsedPrice, vipPrice: parsedVipPrice, image: product.image };
+            productUpdate = { id: product.id, name, category, price: parsedPrice, vipPrice: parsedVipPrice, image: product.image };
         } else { // type === 'image'
-            productUpdate = { id: product.id, name: product.name, price: product.price, vipPrice: product.vipPrice, image };
+            productUpdate = { id: product.id, name: product.name, category: product.category, price: product.price, vipPrice: product.vipPrice, image: imageBase64 };
         }
 
       await updateProductData(productUpdate);
@@ -85,7 +99,7 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
     <>
       <div className="flex items-center justify-between rounded-lg border p-3">
         <div className="flex items-center gap-4">
-            <img src={product.image} alt={product.name} className="h-12 w-12 rounded-md object-cover" />
+            <Image src={product.image} alt={product.name} width={48} height={48} className="h-12 w-12 rounded-md object-cover" />
             <div>
                 <p className="font-semibold text-foreground">{product.name}</p>
                 <p className="text-sm text-primary">{product.price.toLocaleString()} Ks</p>
@@ -101,15 +115,19 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
       <Dialog open={isPriceDialogOpen} onOpenChange={setIsPriceDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Price for {product.name}</DialogTitle>
+            <DialogTitle>Edit Details for {product.name}</DialogTitle>
             <DialogDescription>
-              Make changes to the product's name, price, and VIP price.
+              Make changes to the product's name, category, price, and VIP price.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="name" className="text-right">Name</Label>
               <Input id="name" value={name} onChange={e => setName(e.target.value)} className="col-span-3" />
+            </div>
+             <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="category" className="text-right">Category</Label>
+              <Input id="category" value={category} onChange={e => setCategory(e.target.value)} className="col-span-3" />
             </div>
              <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="price" className="text-right">Price (Ks)</Label>
@@ -136,23 +154,42 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
           <DialogHeader>
             <DialogTitle>Change Image for {product.name}</DialogTitle>
             <DialogDescription>
-                Update the image URL for this product.
+                Upload a new image for this product. The new image will be saved directly in the code.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
-             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="image" className="text-right">Image URL</Label>
-              <Input id="image" value={image} onChange={e => setImage(e.target.value)} className="col-span-3" />
-            </div>
-            <div className="flex justify-center">
-                <img src={image} alt="New" className="h-24 w-24 rounded-md object-cover"/>
+          <div className="space-y-4 py-4">
+            <div
+                className="flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed"
+                onClick={() => document.getElementById('image-upload')?.click()}
+            >
+                <Input
+                    id="image-upload"
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileChange}
+                    className="hidden"
+                />
+                {imageBase64 ? (
+                    <Image
+                        src={imageBase64}
+                        alt="New preview"
+                        width={150}
+                        height={150}
+                        className="h-full w-auto object-contain p-2"
+                    />
+                ) : (
+                    <div className="text-center text-muted-foreground">
+                        <Upload className="mx-auto h-10 w-10" />
+                        <p className="mt-2 text-sm font-semibold">Click to upload an image</p>
+                    </div>
+                )}
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsImageDialogOpen(false)} disabled={isUpdating}>Cancel</Button>
-            <Button onClick={() => handleSaveChanges('image')} disabled={isUpdating}>
+            <Button onClick={() => handleSaveChanges('image')} disabled={isUpdating || imageBase64 === product.image}>
               {isUpdating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Save Changes
+              Save Image
             </Button>
           </DialogFooter>
         </DialogContent>

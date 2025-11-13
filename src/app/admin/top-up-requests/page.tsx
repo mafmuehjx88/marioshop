@@ -13,6 +13,8 @@ import { TopUpRequest } from '@/lib/types';
 import TopUpRequestRow from '@/components/admin/TopUpRequestRow';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+
 
 export default function TopUpRequestsPage() {
   const { isAdmin } = useAuth();
@@ -87,8 +89,8 @@ export default function TopUpRequestsPage() {
         </p>
       </div>
 
-      <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as any)}>
-        <TabsList className="grid w-full grid-cols-3">
+      <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as any)} className="w-full">
+         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="Pending">
             Pending <Badge className="ml-2">{getTabCount('Pending')}</Badge>
           </TabsTrigger>

@@ -13,7 +13,7 @@ export interface UserProfile {
 export interface Game {
   id: string;
   name: string;
-  image: string; // This is now a direct URL
+  image: string; // This is now a direct URL or base64
   bannerImage?: string; // Optional banner for the game page
   needsServerId?: boolean;
   needsUserIdentifier?: boolean;
@@ -27,16 +27,18 @@ export interface Product {
   category: string;
   price: number;
   vipPrice?: number;
-  image: string; // This is now a direct URL
+  image: string; // This is now a direct URL or base64 string
 }
 
-// Used for updating product data in the data.ts file
+// Used for updating/creating product data in the data.ts file
 export interface ProductUpdate {
     id: string;
     name: string;
+    category: string;
     price: number;
     vipPrice?: number;
-    image: string;
+    image: string; // base64 string
+    gameId?: string; // only for new products
 }
 
 

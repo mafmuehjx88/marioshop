@@ -5,6 +5,7 @@ import { z } from "zod";
 import * as fs from 'fs/promises';
 import path from 'path';
 import type { ProductUpdate } from "./types";
+import { generateOrderId } from "./utils";
 
 export async function sendTelegramNotification(message: string) {
   const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -179,54 +180,70 @@ export async function checkPubgPlayerName(userId: string): Promise<{ success: bo
 // WARNING: This is an experimental and potentially unsafe function.
 // It directly modifies a source code file on the server.
 // This should only be used in a trusted environment.
-export async function updateProductData(updatedProduct: ProductUpdate) {
+export async function updateProductData(productUpdate: ProductUpdate) {
   const filePath = path.join(process.cwd(), 'src', 'lib', 'data.ts');
   
   try {
     const fileContent = await fs.readFile(filePath, 'utf-8');
 
-    // This is a simplified and fragile way to update the data.
-    // A more robust solution would involve parsing the AST.
-    const productRegex = new RegExp(`({[^{}]*id:(\\s)*'${updatedProduct.id}'[^{}]*})`, 's');
+    // If gameId exists, it's a new product, otherwise it's an update
+    if (productUpdate.gameId) {
+        // Add new product
+        const newProductString = `
+  { id: '${productUpdate.id}', gameId: '${productUpdate.gameId}', name: '${productUpdate.name}', category: '${productUpdate.category}', price: ${productUpdate.price}, vipPrice: ${productUpdate.vipPrice || productUpdate.price}, image: '${productUpdate.image}' },`;
 
-    let matchFound = false;
-
-    const newFileContent = fileContent.replace(productRegex, (match) => {
-        matchFound = true;
-        // This is a very brittle way to parse and update an object literal in a string
-        let updatedMatch = match;
-        
-        updatedMatch = updatedMatch.replace(/name: '.*?'/, `name: '${updatedProduct.name}'`);
-        updatedMatch = updatedMatch.replace(/price: \d+/, `price: ${updatedProduct.price}`);
-        updatedMatch = updatedMatch.replace(/image: '.*?'/, `image: '${updatedProduct.image}'`);
-
-        // Handle optional vipPrice
-        if (updatedProduct.vipPrice !== undefined) {
-            if (/vipPrice: \d+/.test(updatedMatch)) {
-                updatedMatch = updatedMatch.replace(/vipPrice: \d+/, `vipPrice: ${updatedProduct.vipPrice}`);
-            } else {
-                // Add it before the image
-                updatedMatch = updatedMatch.replace(/, image:/, `, vipPrice: ${updatedProduct.vipPrice}, image:`);
-            }
-        } else {
-            // Remove vipPrice if it exists
-            updatedMatch = updatedMatch.replace(/,?\s*vipPrice: \d+/, '');
+        const productsArrayEnd = fileContent.lastIndexOf('];');
+        if (productsArrayEnd === -1) {
+            throw new Error("Could not find the end of the products array '];' in data.ts");
         }
+        
+        const newFileContent = fileContent.slice(0, productsArrayEnd) + newProductString + fileContent.slice(productsArrayEnd);
+        await fs.writeFile(filePath, newFileContent, 'utf-8');
 
-        return updatedMatch;
-    });
+    } else {
+        // Update existing product
+        const productRegex = new RegExp(`({[^{}]*id:(\\s)*'${productUpdate.id}'[^{}]*})`, 's');
+        let matchFound = false;
+        
+        const newFileContent = fileContent.replace(productRegex, (match) => {
+            matchFound = true;
+            
+            let updatedMatch = match;
+            
+            updatedMatch = updatedMatch.replace(/name: '.*?'/, `name: '${productUpdate.name}'`);
+            updatedMatch = updatedMatch.replace(/category: '.*?'/, `category: '${productUpdate.category}'`);
+            updatedMatch = updatedMatch.replace(/price: [\d\.]+/, `price: ${productUpdate.price}`);
+            
+            // Handle optional vipPrice
+            if (productUpdate.vipPrice !== undefined) {
+                if (/vipPrice: [\d\.]+/.test(updatedMatch)) {
+                    updatedMatch = updatedMatch.replace(/vipPrice: [\d\.]+/, `vipPrice: ${productUpdate.vipPrice}`);
+                } else {
+                    updatedMatch = updatedMatch.replace(/, image:/, `, vipPrice: ${productUpdate.vipPrice}, image:`);
+                }
+            } else {
+                updatedMatch = updatedMatch.replace(/,?\s*vipPrice: [\d\.]+/, '');
+            }
+            
+            // The image is now a base64 string, which can be very long.
+            // We need to handle single quotes inside the base64 string if any by escaping them.
+            const escapedImage = productUpdate.image.replace(/'/g, "\\'");
+            updatedMatch = updatedMatch.replace(/image: '.*?'/, `image: '${escapedImage}'`);
 
-    if (!matchFound) {
-      throw new Error(`Product with ID '${updatedProduct.id}' not found in data.ts`);
+            return updatedMatch;
+        });
+
+        if (!matchFound) {
+          throw new Error(`Product with ID '${productUpdate.id}' not found in data.ts`);
+        }
+        
+        await fs.writeFile(filePath, newFileContent, 'utf-8');
     }
-
-    await fs.writeFile(filePath, newFileContent, 'utf-8');
     
     return { success: true };
 
   } catch (error) {
     console.error('Failed to update product data file:', error);
-    // In a real app, you would have more robust error handling and logging.
     throw new Error('Server failed to update product data.');
   }
 }
