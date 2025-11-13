@@ -43,7 +43,7 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
                 height={100}
                 loading="eager" // Force immediate loading
                 className={cn(
-                  "w-full object-cover rounded-md"
+                  "w-full object-contain rounded-md"
                 )}
               />
         )}

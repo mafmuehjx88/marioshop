@@ -100,7 +100,7 @@ export default function Home() {
                             <img 
                                 src={card.image}
                                 alt={card.title}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-contain p-1"
                             />
                        ) : <Skeleton className="w-full h-full" />}
                     </div>

@@ -39,7 +39,7 @@ export default function ImageCarousel() {
                      <img 
                         src={img.imageUrl} 
                         alt={img.description} 
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                         data-ai-hint={img.imageHint}
                         loading="eager"
                      />

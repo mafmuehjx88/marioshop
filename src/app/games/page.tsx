@@ -27,7 +27,7 @@ export default function GamesPage() {
               <img
                 src={game.image}
                 alt={game.name}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain p-2"
                 loading="eager"
               />
             </div>
