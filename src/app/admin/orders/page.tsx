@@ -178,18 +178,18 @@ export default function AdminOrdersPage() {
             ) : (
                 filteredOrders.map((order) => (
                   <TableRow key={order.id}>
-                    <TableCell className="p-2 font-medium text-xs">{order.username}</TableCell>
+                    <TableCell className="p-2 font-medium">{order.username}</TableCell>
                     <TableCell className="p-2">
-                        <div className="font-medium text-[11px]">{order.itemName}</div>
-                        <div className="text-[10px] text-muted-foreground">{order.price.toLocaleString()} Ks</div>
+                        <div className="font-medium text-sm">{order.itemName}</div>
+                        <div className="text-xs text-muted-foreground">{order.price.toLocaleString()} Ks</div>
                     </TableCell>
-                    <TableCell className="p-2 text-[11px] text-muted-foreground">
+                    <TableCell className="p-2 text-xs text-muted-foreground">
                       {order.createdAt ? formatDistanceToNow(order.createdAt.toDate(), { addSuffix: true }) : 'N/A'}
                     </TableCell>
                      <TableCell className="p-2">
                          <Badge 
                           variant="outline"
-                          className={cn("text-[10px]", statusColors[order.status])}
+                          className={cn("text-xs", statusColors[order.status])}
                         >
                           {order.status}
                         </Badge>

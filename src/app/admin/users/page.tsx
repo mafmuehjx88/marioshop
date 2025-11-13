@@ -107,10 +107,10 @@ export default function AdminUsersPage() {
           <TableBody>
             {filteredUsers.map((user) => (
               <TableRow key={user.uid}>
-                <TableCell className="p-3 font-medium">{user.username}</TableCell>
-                <TableCell className="p-3 text-muted-foreground text-xs">{user.email}</TableCell>
-                <TableCell className="p-3 text-right font-semibold text-primary">
-                    {user.walletBalance.toFixed(2)}
+                <TableCell className="p-3 font-semibold text-foreground">{user.username}</TableCell>
+                <TableCell className="p-3 text-muted-foreground">{user.email}</TableCell>
+                <TableCell className="p-3 text-right font-bold text-primary">
+                    {user.walletBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </TableCell>
               </TableRow>
             ))}
