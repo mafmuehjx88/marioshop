@@ -11,6 +11,7 @@ import ProductEditRow from '@/components/admin/ProductEditRow';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function ProductManagementPage() {
   const { isAdmin } = useAuth();
@@ -27,6 +28,9 @@ export default function ProductManagementPage() {
     );
   }
 
+  // Find the first game that has products to set as default tab
+  const defaultTab = games.find(game => products.some(p => p.gameId === game.id))?.id || games[0]?.id;
+
   return (
     <div className="space-y-6">
        <div className="flex items-center gap-4">
@@ -36,25 +40,39 @@ export default function ProductManagementPage() {
         <h1 className="text-2xl font-bold">Product Management</h1>
       </div>
 
-      {games.map((game) => {
-        const gameProducts = products.filter(p => p.gameId === game.id);
-        if (gameProducts.length === 0) return null;
+      <Tabs defaultValue={defaultTab} className="w-full">
+        <TabsList className="grid w-full grid-cols-3">
+            {games.map((game) => {
+                 const hasProducts = products.some(p => p.gameId === game.id);
+                 if (!hasProducts) return null;
+                 return (
+                    <TabsTrigger key={game.id} value={game.id}>{game.name}</TabsTrigger>
+                 )
+            })}
+        </TabsList>
 
-        return (
-          <Card key={game.id}>
-            <CardHeader>
-              <CardTitle>{game.name}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {gameProducts.map((product) => (
-                  <ProductEditRow key={product.id} product={product} />
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        )
-      })}
+        {games.map((game) => {
+            const gameProducts = products.filter(p => p.gameId === game.id);
+            if (gameProducts.length === 0) return null;
+
+            return (
+                <TabsContent key={game.id} value={game.id}>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>{game.name} Products</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                        <div className="space-y-3">
+                            {gameProducts.map((product) => (
+                            <ProductEditRow key={product.id} product={product} />
+                            ))}
+                        </div>
+                        </CardContent>
+                    </Card>
+              </TabsContent>
+            )
+        })}
+      </Tabs>
     </div>
   );
 }
