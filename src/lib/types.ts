@@ -33,12 +33,17 @@ export interface Product {
 // Used for updating/creating product data in the data.ts file
 export interface ProductUpdate {
     id: string;
-    name: string;
-    category: string;
-    price: number;
+    name?: string;
+    category?: string;
+    price?: number;
     vipPrice?: number;
-    image: string; // base64 string
+    image?: string; // base64 string
     gameId?: string; // only for new products
+}
+
+export interface StaticImageUpdate {
+    key: string;
+    imageUrl: string; // base64 string
 }
 
 

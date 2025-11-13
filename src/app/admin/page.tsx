@@ -15,6 +15,7 @@ import {
     Wallet, 
     CheckCheck,
     Package,
+    Image as ImageIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,12 @@ const adminNavItems = [
         href: "/admin/products",
         icon: Package,
         description: "Edit product details like price and images."
+    },
+    {
+        title: "Image Management",
+        href: "/admin/images",
+        icon: ImageIcon,
+        description: "Update all static images used in the app."
     },
     {
         title: "User Management",

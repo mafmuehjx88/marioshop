@@ -4,7 +4,7 @@
 import { z } from "zod";
 import * as fs from 'fs/promises';
 import path from 'path';
-import type { ProductUpdate } from "./types";
+import type { ProductUpdate, StaticImageUpdate } from "./types";
 import { generateOrderId } from "./utils";
 
 export async function sendTelegramNotification(message: string) {
@@ -190,7 +190,7 @@ export async function updateProductData(productUpdate: ProductUpdate) {
     if (productUpdate.gameId) {
         // Add new product
         const newProductString = `
-  { id: '${productUpdate.id}', gameId: '${productUpdate.gameId}', name: '${productUpdate.name}', category: '${productUpdate.category}', price: ${productUpdate.price}, vipPrice: ${productUpdate.vipPrice || productUpdate.price}, image: '${productUpdate.image}' },`;
+  { id: '${productUpdate.id}', gameId: '${productUpdate.gameId}', name: '${productUpdate.name}', category: '${productUpdate.category}', price: ${productUpdate.price}, vipPrice: ${productUpdate.vipPrice || 'undefined'}, image: '${productUpdate.image}' },`;
 
         const productsArrayEnd = fileContent.lastIndexOf('];');
         if (productsArrayEnd === -1) {
@@ -219,16 +219,18 @@ export async function updateProductData(productUpdate: ProductUpdate) {
                 if (/vipPrice: [\d\.]+/.test(updatedMatch)) {
                     updatedMatch = updatedMatch.replace(/vipPrice: [\d\.]+/, `vipPrice: ${productUpdate.vipPrice}`);
                 } else {
-                    updatedMatch = updatedMatch.replace(/, image:/, `, vipPrice: ${productUpdate.vipPrice}, image:`);
+                     updatedMatch = updatedMatch.replace(/, image:/, `, vipPrice: ${productUpdate.vipPrice}, image:`);
                 }
             } else {
                 updatedMatch = updatedMatch.replace(/,?\s*vipPrice: [\d\.]+/, '');
+                 updatedMatch = updatedMatch.replace(/vipPrice: undefined,/, '');
             }
             
-            // The image is now a base64 string, which can be very long.
-            // We need to handle single quotes inside the base64 string if any by escaping them.
-            const escapedImage = productUpdate.image.replace(/'/g, "\\'");
-            updatedMatch = updatedMatch.replace(/image: '.*?'/, `image: '${escapedImage}'`);
+            // Update image only if a new one is provided
+            if (productUpdate.image) {
+                const escapedImage = productUpdate.image.replace(/'/g, "\\'");
+                updatedMatch = updatedMatch.replace(/image: '.*?'/, `image: '${escapedImage}'`);
+            }
 
             return updatedMatch;
         });
@@ -245,5 +247,54 @@ export async function updateProductData(productUpdate: ProductUpdate) {
   } catch (error) {
     console.error('Failed to update product data file:', error);
     throw new Error('Server failed to update product data.');
+  }
+}
+
+export async function deleteProductData(productId: string) {
+    const filePath = path.join(process.cwd(), 'src', 'lib', 'data.ts');
+    try {
+        const fileContent = await fs.readFile(filePath, 'utf-8');
+        const productRegex = new RegExp(`\\s*{\\s*id: '${productId}'.*?},?`, 's');
+
+        if (!productRegex.test(fileContent)) {
+            throw new Error(`Product with ID '${productId}' not found for deletion.`);
+        }
+
+        const newFileContent = fileContent.replace(productRegex, '');
+        await fs.writeFile(filePath, newFileContent, 'utf-8');
+        return { success: true };
+    } catch (error) {
+        console.error('Failed to delete product data from file:', error);
+        throw new Error('Server failed to delete product data.');
+    }
+}
+
+
+export async function updateStaticImageData(imageUpdate: StaticImageUpdate) {
+  const filePath = path.join(process.cwd(), 'src', 'lib', 'data.ts');
+  
+  try {
+    const fileContent = await fs.readFile(filePath, 'utf-8');
+
+    const imageRegex = new RegExp(`'${imageUpdate.key}':\\s*{[^}]*imageUrl: '.*?'[^}]*}`, 's');
+    let matchFound = false;
+
+    const newFileContent = fileContent.replace(imageRegex, (match) => {
+        matchFound = true;
+        const escapedImage = imageUpdate.imageUrl.replace(/'/g, "\\'");
+        return match.replace(/imageUrl: '.*?'/, `imageUrl: '${escapedImage}'`);
+    });
+
+    if (!matchFound) {
+        throw new Error(`Image with key '${imageUpdate.key}' not found in data.ts`);
+    }
+    
+    await fs.writeFile(filePath, newFileContent, 'utf-8');
+    
+    return { success: true };
+
+  } catch (error) {
+    console.error('Failed to update static image data file:', error);
+    throw new Error('Server failed to update static image data.');
   }
 }

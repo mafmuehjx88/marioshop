@@ -23,13 +23,15 @@ import {
     Lock,
     Shield,
     Info,
-    Package
+    Package,
+    Image as ImageIcon
 } from "lucide-react";
 import { cn } from '@/lib/utils';
 
 const adminNavItems = [
     { title: "All Orders", href: "/admin/orders", icon: ShoppingBag },
     { title: "Product Management", href: "/admin/products", icon: Package },
+    { title: "Image Management", href: "/admin/images", icon: ImageIcon },
     { title: "User Management", href: "/admin/users", icon: Users },
     { title: "Manual Top-Up", href: "/admin/manual-top-up", icon: Wallet },
     { title: "Top-Up Requests", href: "/admin/top-up-requests", icon: CheckCheck },

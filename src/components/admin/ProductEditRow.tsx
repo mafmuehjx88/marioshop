@@ -5,6 +5,17 @@ import { useState } from 'react';
 import type { Product, ProductUpdate } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -15,8 +26,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Upload } from 'lucide-react';
-import { updateProductData } from '@/lib/actions';
+import { Loader2, Trash2, Upload } from 'lucide-react';
+import { updateProductData, deleteProductData } from '@/lib/actions';
 import Image from 'next/image';
 
 interface ProductEditRowProps {
@@ -27,6 +38,7 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
   const [isPriceDialogOpen, setIsPriceDialogOpen] = useState(false);
   const [isImageDialogOpen, setIsImageDialogOpen] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const { toast } = useToast();
 
   const [name, setName] = useState(product.name);
@@ -50,7 +62,7 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
   const handleSaveChanges = async (type: 'price' | 'image') => {
     setIsUpdating(true);
     try {
-        let productUpdate: ProductUpdate;
+        let productUpdate: ProductUpdate = { id: product.id };
 
         if (type === 'price') {
             const parsedPrice = parseFloat(price);
@@ -66,9 +78,9 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
                 setIsUpdating(false);
                 return;
             }
-            productUpdate = { id: product.id, name, category, price: parsedPrice, vipPrice: parsedVipPrice, image: product.image };
+            productUpdate = { ...productUpdate, name, category, price: parsedPrice, vipPrice: parsedVipPrice };
         } else { // type === 'image'
-            productUpdate = { id: product.id, name: product.name, category: product.category, price: product.price, vipPrice: product.vipPrice, image: imageBase64 };
+            productUpdate = { ...productUpdate, image: imageBase64 };
         }
 
       await updateProductData(productUpdate);
@@ -95,19 +107,67 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
     }
   };
 
+  const handleDelete = async () => {
+    setIsDeleting(true);
+    try {
+        await deleteProductData(product.id);
+        toast({
+            title: "Product Deleted",
+            description: `"${product.name}" has been removed. Refresh the page to see changes.`,
+        });
+    } catch (error) {
+         console.error("Failed to delete product:", error);
+         toast({
+            title: "Delete Failed",
+            description: "Could not delete the product from the data file.",
+            variant: "destructive",
+        });
+    } finally {
+        setIsDeleting(false);
+    }
+  };
+
   return (
     <>
       <div className="flex items-center justify-between rounded-lg border p-3">
-        <div className="flex items-center gap-4">
-            <Image src={product.image} alt={product.name} width={48} height={48} className="h-12 w-12 rounded-md object-cover" />
-            <div>
-                <p className="font-semibold text-foreground">{product.name}</p>
+        <div className="flex flex-1 items-center gap-4 overflow-hidden">
+            <div className='relative h-12 w-12 flex-shrink-0 rounded-md bg-secondary'>
+                 <Image src={product.image} alt={product.name} layout="fill" className="object-contain p-1" />
+            </div>
+            <div className='flex-1 overflow-hidden'>
+                <p className="font-semibold text-foreground truncate">{product.name}</p>
                 <p className="text-sm text-primary">{product.price.toLocaleString()} Ks</p>
             </div>
         </div>
-        <div className='flex flex-col gap-2'>
-            <Button size="sm" className='h-7 text-xs' onClick={() => setIsPriceDialogOpen(true)}>စျေးတွေပြင်ရန်</Button>
-            <Button size="sm" className='h-7 text-xs' variant="outline" onClick={() => setIsImageDialogOpen(true)}>အပုံတွေပြောင်းရန်</Button>
+        <div className='flex items-center gap-2'>
+            <Button size="sm" className='h-8 text-xs' onClick={() => setIsPriceDialogOpen(true)}>Edit</Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button size="icon" variant="destructive" className='h-8 w-8'>
+                    <Trash2 className='h-4 w-4'/>
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action cannot be undone. This will permanently delete the
+                    product "{product.name}".
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={handleDelete}
+                    disabled={isDeleting}
+                    className="bg-destructive hover:bg-destructive/90"
+                  >
+                    {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Continue
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
         </div>
       </div>
 
@@ -137,28 +197,7 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
               <Label htmlFor="vipPrice" className="text-right">VIP Price (Ks)</Label>
               <Input id="vipPrice" type="number" value={vipPrice} onChange={e => setVipPrice(e.target.value)} placeholder="Optional" className="col-span-3" />
             </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setIsPriceDialogOpen(false)} disabled={isUpdating}>Cancel</Button>
-            <Button onClick={() => handleSaveChanges('price')} disabled={isUpdating}>
-              {isUpdating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Save Changes
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* Image Edit Dialog */}
-       <Dialog open={isImageDialogOpen} onOpenChange={setIsImageDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Change Image for {product.name}</DialogTitle>
-            <DialogDescription>
-                Upload a new image for this product. The new image will be saved directly in the code.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4 py-4">
-            <div
+             <div
                 className="flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed"
                 onClick={() => document.getElementById('image-upload')?.click()}
             >
@@ -186,10 +225,10 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsImageDialogOpen(false)} disabled={isUpdating}>Cancel</Button>
-            <Button onClick={() => handleSaveChanges('image')} disabled={isUpdating || imageBase64 === product.image}>
+            <Button variant="outline" onClick={() => setIsPriceDialogOpen(false)} disabled={isUpdating}>Cancel</Button>
+            <Button onClick={() => handleSaveChanges('price')} disabled={isUpdating}>
               {isUpdating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Save Image
+              Save Changes
             </Button>
           </DialogFooter>
         </DialogContent>

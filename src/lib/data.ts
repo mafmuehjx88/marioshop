@@ -77,6 +77,7 @@ export const products: Product[] = [
   { id: 'mc-dm-706', gameId: 'magic-chess', name: '706 💎', category: 'diamonds', price: 40000, vipPrice: 38800, image: 'https://i.ibb.co/mr3J5Hrd/01-JMMXSN2-EYJQ06730-Q7-QWEN94.png' },
   { id: 'mc-dm-1354', gameId: 'magic-chess', name: '1354 💎', category: 'diamonds', price: 76500, vipPrice: 74000, image: 'https://i.ibb.co/mr3J5Hrd/01-JMMXSN2-EYJQ06730-Q7-QWEN94.png' },
   { id: 'mc-dm-1825', gameId: 'magic-chess', name: '1825 💎', category: 'diamonds', price: 99450, vipPrice: 96500, image: 'https://i.ibb.co/mr3J5Hrd/01-JMMXSN2-EYJQ06730-Q7-QWEN94.png' },
+  { id: 'bs-gs-90', gameId: 'blood-strike', name: '90 Gold', category: 'Gold', price: 5000, vipPrice: 4800, image: 'https://i.ibb.co/SXVxDR8/unnamed.webp' },
 
   // Telegram
   { id: 'telegram-premium-1y', gameId: 'telegram', name: 'Premium 1 Yrs', category: 'Premium', price: 118500, vipPrice: 115000, image: 'https://i.ibb.co/fVKbf2Bw/01-JZ3-RJE7-RGAM58-RVVTY8-GVBFW.jpg'},
@@ -121,77 +122,62 @@ interface StaticImages {
 export const staticImages: StaticImages = {
     'banner': {
         imageUrl: `https://i.ibb.co/rGbVtRFm/IMG-20251101-154555-872.jpg`,
-        description: `Banner for the app`,
+        description: `App Banner`,
         imageHint: `game collage`
     },
     'logo': {
         imageUrl: `https://i.ibb.co/0RWt8y5F/file-00000000766072068c8048cd95f60c70.png`,
-        description: `Logo image`,
+        description: `App Logo`,
         imageHint: `Z logo`
     },
     'zenith-logo': {
         imageUrl: `https://i.ibb.co/0RWt8y5F/file-00000000766072068c8048cd95f60c70.png`,
-        description: `Zenith Logo`,
+        description: `Profile Page Logo`,
         imageHint: `Z logo`
-    },
-    'default-avatar': {
-        imageUrl: `https://picsum.photos/seed/default-avatar/400/400`,
-        description: `Default user avatar`,
-        imageHint: `abstract avatar`
-    },
-    'legal-banner': {
-        imageUrl: `https://picsum.photos/seed/legal/400/400`,
-        description: `Banner for legal links`,
-        imageHint: `customer service`
     },
     'how-to-use-guide-1': {
         imageUrl: `https://i.ibb.co/YTX1wcRr/IMG-20251103-215753-033.jpg`,
-        description: `Guide on how to use the app - Step 1`,
+        description: `How To Use Guide - Step 1`,
         imageHint: `app tutorial`
     },
     'how-to-use-guide-2': {
         imageUrl: `https://i.ibb.co/dKj1Nqg/how-to-use-guide-2.jpg`,
-        description: `Guide on how to use the app - Step 2`,
+        description: `How To Use Guide - Step 2`,
         imageHint: `app tutorial`
     },
     'how-to-use-guide-3': {
         imageUrl: `https://i.ibb.co/PNY5d7G/how-to-use-guide-3.jpg`,
-        description: `Guide on how to use the app - Step 3`,
+        description: `How To Use Guide - Step 3`,
         imageHint: `app tutorial`
     },
     'event-popup': {
         imageUrl: 'https://i.ibb.co/rKMrG7Pc/New-Project-98-9533-A07.png',
-        description: 'Event popup image with new design',
+        description: 'Welcome Popup Image',
         imageHint: 'game event poster'
-    },
-    'popup-logo': {
-        imageUrl: 'https://i.ibb.co/hCKjD0s/zenith-harrai-shop-logo.png',
-        description: 'AT Game Store logo for the welcome popup',
-        imageHint: 'shop logo'
     },
     'category-game': {
         imageUrl: 'https://i.ibb.co/zV6jTfhj/accountl.png',
-        description: 'Category image for games',
+        description: 'Homepage "Game" Category',
         imageHint: 'gaming controller'
     },
     'category-other': {
         imageUrl: 'https://i.ibb.co/xq7LTZMn/other-architects-logo.jpg',
-        description: 'Category image for other products',
+        description: 'Homepage "Other" Category',
         imageHint: 'logo'
     },
     'category-news': {
         imageUrl: 'https://i.ibb.co/C3wCYFt5/1762946804394.jpg',
-        description: 'Category image for game news',
+        description: 'Homepage "News" Category',
         imageHint: 'gaming character'
     },
     'carousel-1': {
         imageUrl: 'https://i.ibb.co/C3Kn6Qzv/6903870af3e7cf77ba40e1333b2e87e0.jpg',
-        description: 'First promotional image for carousel',
+        description: 'Homepage Carousel Image 1',
         imageHint: 'epic game battle'
     },
     'carousel-2': {
         imageUrl: 'https://i.ibb.co/w2dSrNm/8f9bf7b5118f20449f2eac93c4ba74c0.jpg',
-        description: 'Second promotional image for carousel',
+        description: 'Homepage Carousel Image 2',
         imageHint: 'new game character'
     }
 }
