@@ -23,7 +23,8 @@ interface ProductEditRowProps {
 }
 
 export default function ProductEditRow({ product }: ProductEditRowProps) {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isPriceDialogOpen, setIsPriceDialogOpen] = useState(false);
+  const [isImageDialogOpen, setIsImageDialogOpen] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const { toast } = useToast();
 
@@ -32,36 +33,42 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
   const [vipPrice, setVipPrice] = useState(product.vipPrice?.toString() ?? '');
   const [image, setImage] = useState(product.image);
 
-  const handleSaveChanges = async () => {
-    const parsedPrice = parseFloat(price);
-    if (isNaN(parsedPrice)) {
-      toast({ title: "Invalid Price", description: "Price must be a number.", variant: "destructive" });
-      return;
-    }
-
-    const parsedVipPrice = vipPrice ? parseFloat(vipPrice) : undefined;
-    if (vipPrice && isNaN(parsedVipPrice)) {
-        toast({ title: "Invalid VIP Price", description: "VIP Price must be a number or empty.", variant: "destructive" });
-        return;
-    }
-    
+  const handleSaveChanges = async (type: 'price' | 'image') => {
     setIsUpdating(true);
     try {
-        const productUpdate: ProductUpdate = {
-            id: product.id,
-            name,
-            price: parsedPrice,
-            vipPrice: parsedVipPrice,
-            image,
-        };
+        let productUpdate: ProductUpdate;
+
+        if (type === 'price') {
+            const parsedPrice = parseFloat(price);
+            if (isNaN(parsedPrice)) {
+                toast({ title: "Invalid Price", description: "Price must be a number.", variant: "destructive" });
+                setIsUpdating(false);
+                return;
+            }
+
+            const parsedVipPrice = vipPrice ? parseFloat(vipPrice) : undefined;
+            if (vipPrice && isNaN(parsedVipPrice)) {
+                toast({ title: "Invalid VIP Price", description: "VIP Price must be a number or empty.", variant: "destructive" });
+                setIsUpdating(false);
+                return;
+            }
+            productUpdate = { id: product.id, name, price: parsedPrice, vipPrice: parsedVipPrice, image: product.image };
+        } else { // type === 'image'
+            productUpdate = { id: product.id, name: product.name, price: product.price, vipPrice: product.vipPrice, image };
+        }
 
       await updateProductData(productUpdate);
       
       toast({
         title: "Success!",
-        description: `Product "${name}" has been updated. Refresh the page to see changes.`,
+        description: `Product "${product.name}" has been updated. Refresh the page to see changes.`,
       });
-      setIsDialogOpen(false);
+
+      if (type === 'price') {
+        setIsPriceDialogOpen(false);
+      } else {
+        setIsImageDialogOpen(false);
+      }
     } catch (error) {
       console.error("Failed to update product:", error);
       toast({
@@ -78,21 +85,25 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
     <>
       <div className="flex items-center justify-between rounded-lg border p-3">
         <div className="flex items-center gap-4">
-            <img src={product.image} alt={product.name} className="h-10 w-10 rounded-md object-cover" />
+            <img src={product.image} alt={product.name} className="h-12 w-12 rounded-md object-cover" />
             <div>
-                <p className="font-semibold">{product.name}</p>
-                <p className="text-sm text-muted-foreground">{product.price.toLocaleString()} Ks</p>
+                <p className="font-semibold text-foreground">{product.name}</p>
+                <p className="text-sm text-primary">{product.price.toLocaleString()} Ks</p>
             </div>
         </div>
-        <Button size="sm" onClick={() => setIsDialogOpen(true)}>Edit</Button>
+        <div className='flex flex-col gap-2'>
+            <Button size="sm" className='h-7 text-xs' onClick={() => setIsPriceDialogOpen(true)}>စျေးတွေပြင်ရန်</Button>
+            <Button size="sm" className='h-7 text-xs' variant="outline" onClick={() => setIsImageDialogOpen(true)}>အပုံတွေပြောင်းရန်</Button>
+        </div>
       </div>
 
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+      {/* Price Edit Dialog */}
+      <Dialog open={isPriceDialogOpen} onOpenChange={setIsPriceDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Product</DialogTitle>
+            <DialogTitle>Edit Price for {product.name}</DialogTitle>
             <DialogDescription>
-              Make changes to &quot;{product.name}&quot;.
+              Make changes to the product's name, price, and VIP price.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
@@ -108,14 +119,38 @@ export default function ProductEditRow({ product }: ProductEditRowProps) {
               <Label htmlFor="vipPrice" className="text-right">VIP Price (Ks)</Label>
               <Input id="vipPrice" type="number" value={vipPrice} onChange={e => setVipPrice(e.target.value)} placeholder="Optional" className="col-span-3" />
             </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsPriceDialogOpen(false)} disabled={isUpdating}>Cancel</Button>
+            <Button onClick={() => handleSaveChanges('price')} disabled={isUpdating}>
+              {isUpdating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Save Changes
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Image Edit Dialog */}
+       <Dialog open={isImageDialogOpen} onOpenChange={setIsImageDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Change Image for {product.name}</DialogTitle>
+            <DialogDescription>
+                Update the image URL for this product.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
              <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="image" className="text-right">Image URL</Label>
               <Input id="image" value={image} onChange={e => setImage(e.target.value)} className="col-span-3" />
             </div>
+            <div className="flex justify-center">
+                <img src={image} alt="New" className="h-24 w-24 rounded-md object-cover"/>
+            </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsDialogOpen(false)} disabled={isUpdating}>Cancel</Button>
-            <Button onClick={handleSaveChanges} disabled={isUpdating}>
+            <Button variant="outline" onClick={() => setIsImageDialogOpen(false)} disabled={isUpdating}>Cancel</Button>
+            <Button onClick={() => handleSaveChanges('image')} disabled={isUpdating}>
               {isUpdating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Save Changes
             </Button>
