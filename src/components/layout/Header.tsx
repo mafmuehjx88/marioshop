@@ -22,12 +22,14 @@ import {
     CheckCheck,
     Lock,
     Shield,
-    Info
+    Info,
+    Package
 } from "lucide-react";
 import { cn } from '@/lib/utils';
 
 const adminNavItems = [
     { title: "All Orders", href: "/admin/orders", icon: ShoppingBag },
+    { title: "Product Management", href: "/admin/products", icon: Package },
     { title: "User Management", href: "/admin/users", icon: Users },
     { title: "Manual Top-Up", href: "/admin/manual-top-up", icon: Wallet },
     { title: "Top-Up Requests", href: "/admin/top-up-requests", icon: CheckCheck },
