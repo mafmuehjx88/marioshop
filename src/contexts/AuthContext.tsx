@@ -23,7 +23,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const AUTH_PAGES = ['/login', '/register'];
 const PROTECTED_PAGES = ['/profile', '/wallet', '/orders', '/top-up', '/games', '/smile-coin', '/settings', '/notifications'];
-const ADMIN_PAGES = ['/admin', '/admin/manual-top-up'];
+const ADMIN_PAGES = ['/admin', '/admin/manual-top-up', '/admin/products'];
 
 // Simplified to a single admin email for consistency with security rules
 const ADMIN_EMAILS = ['marrci448@gmail.com'];

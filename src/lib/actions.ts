@@ -2,6 +2,9 @@
 "use server";
 
 import { z } from "zod";
+import * as fs from 'fs/promises';
+import path from 'path';
+import type { ProductUpdate } from "./types";
 
 export async function sendTelegramNotification(message: string) {
   const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -172,4 +175,58 @@ export async function checkPubgPlayerName(userId: string): Promise<{ success: bo
         throw new Error("An unexpected error occurred while checking the player name.");
     }
 }
+
+// WARNING: This is an experimental and potentially unsafe function.
+// It directly modifies a source code file on the server.
+// This should only be used in a trusted environment.
+export async function updateProductData(updatedProduct: ProductUpdate) {
+  const filePath = path.join(process.cwd(), 'src', 'lib', 'data.ts');
+  
+  try {
+    const fileContent = await fs.readFile(filePath, 'utf-8');
+
+    // This is a simplified and fragile way to update the data.
+    // A more robust solution would involve parsing the AST.
+    const productRegex = new RegExp(`({[^{}]*id:(\\s)*'${updatedProduct.id}'[^{}]*})`, 's');
+
+    let matchFound = false;
+
+    const newFileContent = fileContent.replace(productRegex, (match) => {
+        matchFound = true;
+        // This is a very brittle way to parse and update an object literal in a string
+        let updatedMatch = match;
+        
+        updatedMatch = updatedMatch.replace(/name: '.*?'/, `name: '${updatedProduct.name}'`);
+        updatedMatch = updatedMatch.replace(/price: \d+/, `price: ${updatedProduct.price}`);
+        updatedMatch = updatedMatch.replace(/image: '.*?'/, `image: '${updatedProduct.image}'`);
+
+        // Handle optional vipPrice
+        if (updatedProduct.vipPrice !== undefined) {
+            if (/vipPrice: \d+/.test(updatedMatch)) {
+                updatedMatch = updatedMatch.replace(/vipPrice: \d+/, `vipPrice: ${updatedProduct.vipPrice}`);
+            } else {
+                // Add it before the image
+                updatedMatch = updatedMatch.replace(/, image:/, `, vipPrice: ${updatedProduct.vipPrice}, image:`);
+            }
+        } else {
+            // Remove vipPrice if it exists
+            updatedMatch = updatedMatch.replace(/,?\s*vipPrice: \d+/, '');
+        }
+
+        return updatedMatch;
+    });
+
+    if (!matchFound) {
+      throw new Error(`Product with ID '${updatedProduct.id}' not found in data.ts`);
+    }
+
+    await fs.writeFile(filePath, newFileContent, 'utf-8');
     
+    return { success: true };
+
+  } catch (error) {
+    console.error('Failed to update product data file:', error);
+    // In a real app, you would have more robust error handling and logging.
+    throw new Error('Server failed to update product data.');
+  }
+}

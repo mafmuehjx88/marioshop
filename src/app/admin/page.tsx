@@ -14,6 +14,7 @@ import {
     ShoppingBag, 
     Wallet, 
     CheckCheck,
+    Package,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,12 @@ const adminNavItems = [
         href: "/admin/orders",
         icon: ShoppingBag,
         description: "View and manage all recent user orders."
+    },
+    {
+        title: "Product Management",
+        href: "/admin/products",
+        icon: Package,
+        description: "Edit product details like price and images."
     },
     {
         title: "User Management",

@@ -30,6 +30,16 @@ export interface Product {
   image: string; // This is now a direct URL
 }
 
+// Used for updating product data in the data.ts file
+export interface ProductUpdate {
+    id: string;
+    name: string;
+    price: number;
+    vipPrice?: number;
+    image: string;
+}
+
+
 export interface Order {
     id: string;
     userId: string;
