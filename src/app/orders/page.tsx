@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { collection, query, onSnapshot, orderBy } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,14 +14,14 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { Order } from "@/lib/types";
-import { useToast } from "@/hooks/use-toast";
+import { OrderDetailDialog } from "@/components/orders/OrderDetailDialog";
 
 export default function OrdersPage() {
   const { user } = useAuth();
-  const { toast } = useToast();
-
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
     if (!user) {
@@ -37,7 +37,7 @@ export default function OrdersPage() {
     const unsubscribe = onSnapshot(
       q,
       (querySnapshot) => {
-        let ordersData: Order[] = [];
+        const ordersData: Order[] = [];
         querySnapshot.forEach((doc) => {
           ordersData.push({ id: doc.id, ...doc.data() } as Order);
         });
@@ -53,17 +53,20 @@ export default function OrdersPage() {
     return () => unsubscribe();
   }, [user]);
 
+  const handleOrderClick = (order: Order) => {
+    setSelectedOrder(order);
+    setIsDialogOpen(true);
+  };
 
   const statusColors: Record<Order["status"], string> = {
-    Completed: 'bg-green-500/20 text-green-400 border-green-500/30',
+    Success: 'bg-green-500/20 text-green-400 border-green-500/30',
     Pending: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30',
     Failed: 'bg-red-500/20 text-red-400 border-red-500/30',
-  }
+  };
 
   const pageTitle = "ဝယ်ယူမှုမှတ်တမ်းများ";
   const emptyStateTitle = "No orders yet.";
   const emptyStateDescription = "Your recent purchases will appear here.";
-
 
   if (loading) {
     return (
@@ -110,7 +113,7 @@ export default function OrdersPage() {
             </TableHeader>
             <TableBody>
               {orders.map((order) => (
-                <TableRow key={order.id}>
+                <TableRow key={order.id} onClick={() => handleOrderClick(order)} className="cursor-pointer">
                   <TableCell>
                     <div className="font-medium">{order.itemName}</div>
                     <div className="text-xs text-muted-foreground">
@@ -131,6 +134,12 @@ export default function OrdersPage() {
           </Table>
         </CardContent>
       </Card>
+
+      <OrderDetailDialog
+        order={selectedOrder}
+        isOpen={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+      />
     </div>
   );
 }

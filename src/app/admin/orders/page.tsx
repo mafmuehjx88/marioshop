@@ -84,7 +84,7 @@ export default function AdminOrdersPage() {
     try {
       // 1. Update the order status
       batch.update(orderRef, {
-        status: "Completed"
+        status: "Success"
       });
 
       // 2. Create a notification for the user
@@ -93,7 +93,7 @@ export default function AdminOrdersPage() {
         : `မင်္ဂလာပါ ${order.username}, သင်ဝယ်ယူထားသော ${order.itemName} အား ${order.gameId} သို့ ဖြည့်သွင်းပေးပြီးပါပြီ...`;
 
       batch.set(notificationRef, {
-        title: "Order Completed",
+        title: "Order Success",
         message,
         createdAt: serverTimestamp(),
         isRead: false,
@@ -125,7 +125,7 @@ export default function AdminOrdersPage() {
   }, [orders, searchTerm]);
 
   const statusColors: Record<Order["status"], string> = {
-    Completed: 'bg-green-500/20 text-green-400 border-green-500/30',
+    Success: 'bg-green-500/20 text-green-400 border-green-500/30',
     Pending: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30',
     Failed: 'bg-red-500/20 text-red-400 border-red-500/30',
   }
@@ -207,7 +207,7 @@ export default function AdminOrdersPage() {
                             disabled={updatingIds.includes(order.id)}
                         >
                           {updatingIds.includes(order.id) && <Loader2 className="mr-2 h-3 w-3 animate-spin" />}
-                          Complete
+                          Approve
                         </Button>
                       )}
                     </TableCell>

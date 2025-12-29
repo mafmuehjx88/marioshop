@@ -319,7 +319,7 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
         return 'ကိုယ့်တိုးမဲ့ Ch Account Link ကိုပဲထည့်ပေးပါ။ Private accဆိုရင်မရပါဘူး။ Official မဟုတ်တာမလို့ တက်မတက် လုံးဝအာမမခံပါ';
        }
     }
-    return 'AT Game Hubတွင် ဝယ်ယူအားပေးသည့် Customersများအားလုံးကို ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။';
+    return 'Mario Game Shop တွင် ဝယ်ယူအားပေးသည့် Customersများအားလုံးကို ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။';
   };
   
   const renderProductGrids = () => {

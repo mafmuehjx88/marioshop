@@ -49,7 +49,7 @@ export default function WelcomePopup() {
         </button>
         <div className="p-6 space-y-4 text-center">
             <h2 className="text-xl font-bold text-foreground">
-                Event Phase 2
+                ကြိုဆိုပါတယ်
             </h2>
             <p className="text-sm text-foreground leading-relaxed">
                 Event နေ့ငွေသွင်းတာမစောင့်ချင်ရင် Event နေ့မ ရောက်ခင်ထဲကကြိုထည့်ထားပါ ။ Event လာမှထ ည့်ရင်တော့စောင့်ရမှာပါ ( ငွေကြိုသွင်းထားရင်စောင့်စရာမလိုဘဲ ဘယ်ချိန်ဖြစ်ဖြစ်ထည့်လို့ရပါတယ် )

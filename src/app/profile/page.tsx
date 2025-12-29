@@ -156,13 +156,13 @@ export default function ProfilePage() {
               </a>
             </Button>
             <Button asChild className="bg-[#2AABEE] hover:bg-[#2AABEE]/90 text-white">
-              <Link href="https://t.me/Atgamehub" target="_blank" className="text-base">
+              <Link href="https://t.me/mario_828" target="_blank" className="text-base">
                 <Send className="mr-2 h-4 w-4" />
                 Channel
               </Link>
             </Button>
             <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white">
-              <Link href="https://t.me/zenthegod" target="_blank" className="text-base">
+              <Link href="https://t.me/Yes_Im_Mario" target="_blank" className="text-base">
                 <Send className="mr-2 h-4 w-4" />
                 Account
               </Link>

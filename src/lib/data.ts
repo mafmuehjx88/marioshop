@@ -6,15 +6,7 @@ export const games: Game[] = [
     id: 'mlbb',
     name: 'Mobile Legends',
     image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/games/logo/01KAAXVNSRK8Q84Q3ASY2FM8T6.webp',
-    bannerImage: 'https://i.ibb.co/3sYxVpC/mlbb-M6-Pass-KV-1600x600.webp',
-    needsUserIdentifier: true,
-    userIdentifierLabel: 'User ID',
-    needsServerId: true,
-  },
-  {
-    id: 'magic-chess',
-    name: 'Magic Chess',
-    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/games/logo/01KAZ2Q3S5ZYQ2CBZVKV8Q3CX6.png',
+    bannerImage: 'https://i.ibb.co/Rkq16j9P/IMG-20251115-092647-596.jpg',
     needsUserIdentifier: true,
     userIdentifierLabel: 'User ID',
     needsServerId: true,
@@ -23,30 +15,9 @@ export const games: Game[] = [
     id: 'pubg',
     name: 'PUBG Mobile',
     image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/logo/01JZ3R6VRJD6KCH24X7X2CCTBD.jpg',
-    bannerImage: 'https://i.ibb.co/Pgv2F1C/pubgm-A6-RP-KV-1600x600.webp',
+    bannerImage: 'https://i.ibb.co/VWTNpvmm/New-Project-117-003-E301.png',
     needsUserIdentifier: true,
     userIdentifierLabel: 'Player ID',
-  },
-    {
-    id: 'hok',
-    name: 'Honor of Kings',
-    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/logo/01JZ3M7A0RHE0XQTQKQX1FXRJ5.jpg',
-    needsUserIdentifier: true,
-    userIdentifierLabel: 'Player ID',
-  },
-  {
-    id: 'telegram',
-    name: 'Telegram',
-    image: 'https://i.ibb.co/2Z5z7s7/telegram-logo.png',
-    needsUserIdentifier: true,
-    userIdentifierLabel: 'Username or Link',
-  },
-    {
-    id: 'tiktok',
-    name: 'TikTok',
-    image: 'https://i.ibb.co/bFqf2B2/tiktok-logo.png',
-    needsUserIdentifier: true,
-    userIdentifierLabel: 'Username or Link',
   },
 ];
 
@@ -65,6 +36,7 @@ export const products: Product[] = [
     price: 5850,
     vipPrice: 5800,
     category: 'pass',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JSEPJ3ZQSRDXRV4H0E5K5DAX.png',
   },
   {
     id: 'mlbb-twilight',
@@ -73,6 +45,7 @@ export const products: Product[] = [
     price: 33500,
     vipPrice: 33400,
     category: 'pass',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JED346YHR0Z1YVSG81DEMFYQ.png',
   },
   {
     id: 'mlbb-2x-50',
@@ -81,6 +54,7 @@ export const products: Product[] = [
     price: 3350,
     vipPrice: 3300,
     category: '2x',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JSEPEK616XR3P8SWTFH4TQTD.png',
   },
   {
     id: 'mlbb-2x-150',
@@ -89,6 +63,7 @@ export const products: Product[] = [
     price: 9200,
     vipPrice: 9100,
     category: '2x',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JSEPF5ZMCYP7GAK8S80GXPQF.png',
   },
     {
     id: 'mlbb-2x-250',
@@ -97,6 +72,7 @@ export const products: Product[] = [
     price: 15500,
     vipPrice: 15400,
     category: '2x',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JSEPF5ZMCYP7GAK8S80GXPQF.png',
   },
     {
     id: 'mlbb-2x-500',
@@ -105,6 +81,7 @@ export const products: Product[] = [
     price: 29700,
     vipPrice: 29600,
     category: '2x',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JSEPG6R0J4AMCXEQWHY0V9PW.png',
   },
   {
     id: 'mlbb-dm-11',
@@ -112,6 +89,7 @@ export const products: Product[] = [
     name: '11 💎',
     price: 850,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JS3SZBBHTF0QMWNE3VY3SH7V.png',
   },
   {
     id: 'mlbb-dm-22',
@@ -119,6 +97,7 @@ export const products: Product[] = [
     name: '22 💎',
     price: 1800,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JS3SZBBHTF0QMWNE3VY3SH7V.png',
   },
    {
     id: 'mlbb-dm-33',
@@ -126,6 +105,7 @@ export const products: Product[] = [
     name: '33 💎',
     price: 2550,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JS3SZBBHTF0QMWNE3VY3SH7V.png',
   },
    {
     id: 'mlbb-dm-44',
@@ -133,6 +113,7 @@ export const products: Product[] = [
     name: '44 💎',
     price: 3400,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JS3SZBBHTF0QMWNE3VY3SH7V.png',
   },
    {
     id: 'mlbb-dm-56',
@@ -140,6 +121,7 @@ export const products: Product[] = [
     name: '56 💎',
     price: 4250,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JS3SZBBHTF0QMWNE3VY3SH7V.png',
   },
    {
     id: 'mlbb-dm-86',
@@ -147,6 +129,7 @@ export const products: Product[] = [
     name: '86 💎',
     price: 4800,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JNK3Q7NM1K2RHXAP8ZSQHAMQ.png',
   },
   {
     id: 'mlbb-dm-172',
@@ -154,6 +137,7 @@ export const products: Product[] = [
     name: '172 💎',
     price: 9600,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JNK3Q7NM1K2RHXAP8ZSQHAMQ.png',
   },
     {
     id: 'mlbb-dm-257',
@@ -161,6 +145,7 @@ export const products: Product[] = [
     name: '257 💎',
     price: 14800,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JNK3Q7NM1K2RHXAP8ZSQHAMQ.png',
   },
     {
     id: 'mlbb-dm-343',
@@ -168,6 +153,7 @@ export const products: Product[] = [
     name: '343 💎',
     price: 19700,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JD9FCWTADSQZNA61T2B8RKY4.png',
   },
     {
     id: 'mlbb-dm-514',
@@ -175,6 +161,7 @@ export const products: Product[] = [
     name: '514 💎',
     price: 30000,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JKR34ZWE4CXC09FV54FTEPH7.png',
   },
     {
     id: 'mlbb-dm-706',
@@ -182,6 +169,7 @@ export const products: Product[] = [
     name: '706 💎',
     price: 39600,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JKR34ZWE4CXC09FV54FTEPH7.png',
   },
     {
     id: 'mlbb-dm-963',
@@ -189,6 +177,7 @@ export const products: Product[] = [
     name: '963 💎',
     price: 54200,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JD9GN0VZH91D954Z00FZD0GD.png',
   },
   {
     id: 'mlbb-dm-1049',
@@ -196,6 +185,7 @@ export const products: Product[] = [
     name: '1049 💎',
     price: 59300,
     category: 'diamonds',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JD9GN0VZH91D954Z00FZD0GD.png',
   },
    {
     id: 'mlbb-dm-1135',
@@ -203,15 +193,7 @@ export const products: Product[] = [
     name: '1135 💎',
     price: 64200,
     category: 'diamonds',
-  },
-
-  // Magic Chess Products
-  {
-    id: 'mchess-pass',
-    gameId: 'magic-chess',
-    name: 'Chess Pass',
-    price: 33500,
-    category: 'pass',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01JD9GN0VZH91D954Z00FZD0GD.png',
   },
 
   // PUBG Mobile Products
@@ -221,6 +203,7 @@ export const products: Product[] = [
     name: '60 UC',
     price: 3200,
     category: 'UC',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01K82EYJGPH4EKW99DPRKXS0CS.png',
   },
   {
     id: 'pubg-uc-325',
@@ -228,6 +211,7 @@ export const products: Product[] = [
     name: '325 UC',
     price: 15500,
     category: 'UC',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01K82F2N1Y2JPYKZ299BN02Z2F.png',
   },
   {
     id: 'pubg-uc-660',
@@ -235,6 +219,7 @@ export const products: Product[] = [
     name: '660 UC',
     price: 31000,
     category: 'UC',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01K82F2N1Y2JPYKZ299BN02Z2F.png',
   },
   {
     id: 'pubg-uc-1800',
@@ -242,6 +227,7 @@ export const products: Product[] = [
     name: '1800 UC',
     price: 77000,
     category: 'UC',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01K82DDZ51TPQ3J88TA7758Y44.png',
   },
   {
     id: 'pubg-uc-3850',
@@ -249,6 +235,7 @@ export const products: Product[] = [
     name: '3850 UC',
     price: 154000,
     category: 'UC',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01K82DDZ51TPQ3J88TA7758Y44.png',
   },
   {
     id: 'pubg-uc-8100',
@@ -256,193 +243,6 @@ export const products: Product[] = [
     name: '8100 UC',
     price: 308000,
     category: 'UC',
-  },
-  
-  // Honor of Kings
-    {
-    id: 'hok-pass-1',
-    gameId: 'hok',
-    name: 'Advanced Pass',
-    price: 15000,
-    category: 'pass',
-  },
-  {
-    id: 'hok-pass-2',
-    gameId: 'hok',
-    name: 'Elite Pass',
-    price: 30000,
-    category: 'pass',
-  },
-   {
-    id: 'hok-token-60',
-    gameId: 'hok',
-    name: '60 Tokens',
-    price: 3200,
-    category: 'tokens',
-  },
-  {
-    id: 'hok-token-300',
-    gameId: 'hok',
-    name: '300 Tokens',
-    price: 15500,
-    category: 'tokens',
-  },
-    {
-    id: 'hok-token-680',
-    gameId: 'hok',
-    name: '680 Tokens',
-    price: 31000,
-    category: 'tokens',
-  },
-    {
-    id: 'hok-token-1380',
-    gameId: 'hok',
-    name: '1380 Tokens',
-    price: 62000,
-    category: 'tokens',
-  },
-    {
-    id: 'hok-token-3480',
-    gameId: 'hok',
-    name: '3480 Tokens',
-    price: 155000,
-    category: 'tokens',
-  },
-  
-  // Telegram
-  {
-    id: 'tg-1m-p',
-    gameId: 'telegram',
-    name: '1 Month Premium',
-    price: 20000,
-    category: 'Premium',
-  },
-  {
-    id: 'tg-3m-p',
-    gameId: 'telegram',
-    name: '3 Month Premium',
-    price: 27000,
-    category: 'Premium',
-  },
-  {
-    id: 'tg-6m-p',
-    gameId: 'telegram',
-    name: '6 Month Premium',
-    price: 44000,
-    category: 'Premium',
-  },
-  {
-    id: 'tg-1y-p',
-    gameId: 'telegram',
-    name: '1 Year Premium',
-    price: 70000,
-    category: 'Premium',
-  },
-  {
-    id: 'tg-1-boost',
-    gameId: 'telegram',
-    name: '1 Boost',
-    price: 10000,
-    category: 'Boost',
-  },
-    {
-    id: 'tg-sub-500',
-    gameId: 'telegram',
-    name: '500 Subscribers',
-    price: 15000,
-    category: 'Subscribers',
-  },
-  {
-    id: 'tg-sub-1k',
-    gameId: 'telegram',
-    name: '1000 Subscribers',
-    price: 25000,
-    category: 'Subscribers',
-  },
-  
-  // TikTok
-  {
-    id: 'tt-v-1k',
-    gameId: 'tiktok',
-    name: '1000 Views',
-    price: 500,
-    category: 'Views',
-  },
-  {
-    id: 'tt-v-5k',
-    gameId: 'tiktok',
-    name: '5000 Views',
-    price: 2500,
-    category: 'Views',
-  },
-  {
-    id: 'tt-v-10k',
-    gameId: 'tiktok',
-    name: '10000 Views',
-    price: 5000,
-    category: 'Views',
-  },
-    {
-    id: 'tt-l-100',
-    gameId: 'tiktok',
-    name: '100 Likes',
-    price: 500,
-    category: 'Likes',
-  },
-  {
-    id: 'tt-l-500',
-    gameId: 'tiktok',
-    name: '500 Likes',
-    price: 2500,
-    category: 'Likes',
-  },
-  {
-    id: 'tt-l-1000',
-    gameId: 'tiktok',
-    name: '1000 Likes',
-    price: 5000,
-    category: 'Likes',
-  },
-  {
-    id: 'tt-p-5',
-    gameId: 'tiktok',
-    name: '$5 Promote',
-    price: 20000,
-    category: 'Promote',
-  },
-    {
-    id: 'tt-p-10',
-    gameId: 'tiktok',
-    name: '$10 Promote',
-    price: 40000,
-    category: 'Promote',
-  },
-    {
-    id: 'tt-f-100',
-    gameId: 'tiktok',
-    name: '100 Followers',
-    price: 1000,
-    category: 'Followers',
-  },
-  {
-    id: 'tt-f-500',
-    gameId: 'tiktok',
-    name: '500 Followers',
-    price: 5000,
-    category: 'Followers',
-  },
-    {
-    id: 'tt-f-1000',
-    gameId: 'tiktok',
-    name: '1000 Followers',
-    price: 10000,
-    category: 'Followers',
-  },
-  {
-    id: 'tt-f-off-5',
-    gameId: 'tiktok',
-    name: '$5 Official Followers',
-    price: 20000,
-    category: 'Followers',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/images/01K82DDZ51TPQ3J88TA7758Y44.png',
   },
 ];

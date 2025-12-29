@@ -60,7 +60,7 @@ export interface Order {
     gameUserId?: string;
     gameServerId?: string;
     paymentMethod?: string;
-    status: 'Pending' | 'Completed' | 'Failed';
+    status: 'Pending' | 'Success' | 'Failed';
     createdAt: Timestamp;
     type?: 'Purchase' | 'Top-up';
 }
