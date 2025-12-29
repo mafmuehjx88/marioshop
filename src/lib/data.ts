@@ -5,7 +5,7 @@ export const games: Game[] = [
   {
     id: 'mlbb',
     name: 'Mobile Legends',
-    image: 'https://i.ibb.co/6r4mN11/105516-1.png',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/games/logo/01KAAXVNSRK8Q84Q3ASY2FM8T6.webp',
     bannerImage: 'https://i.ibb.co/3sYxVpC/mlbb-M6-Pass-KV-1600x600.webp',
     needsUserIdentifier: true,
     userIdentifierLabel: 'User ID',
@@ -14,7 +14,7 @@ export const games: Game[] = [
   {
     id: 'magic-chess',
     name: 'Magic Chess',
-    image: 'https://i.ibb.co/DzdPys0/magic-chess.jpg',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/games/logo/01KAZ2Q3S5ZYQ2CBZVKV8Q3CX6.png',
     needsUserIdentifier: true,
     userIdentifierLabel: 'User ID',
     needsServerId: true,
@@ -22,7 +22,7 @@ export const games: Game[] = [
   {
     id: 'pubg',
     name: 'PUBG Mobile',
-    image: 'https://i.ibb.co/9ThfX1D/pubg.jpg',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/logo/01JZ3R6VRJD6KCH24X7X2CCTBD.jpg',
     bannerImage: 'https://i.ibb.co/Pgv2F1C/pubgm-A6-RP-KV-1600x600.webp',
     needsUserIdentifier: true,
     userIdentifierLabel: 'Player ID',
@@ -30,21 +30,21 @@ export const games: Game[] = [
     {
     id: 'hok',
     name: 'Honor of Kings',
-    image: 'https://i.ibb.co/Fhmb7rR/hok-game-tile.jpg',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/logo/01JZ3M7A0RHE0XQTQKQX1FXRJ5.jpg',
     needsUserIdentifier: true,
     userIdentifierLabel: 'Player ID',
   },
   {
     id: 'telegram',
     name: 'Telegram',
-    image: 'https://i.ibb.co/GdBHbbG/telegram-app-logo-1.png',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/logo/01JZ3RJE7RGAM58RVVTY8GVBFW.jpg',
     needsUserIdentifier: true,
     userIdentifierLabel: 'Username or Link',
   },
     {
     id: 'tiktok',
     name: 'TikTok',
-    image: 'https://i.ibb.co/G2s5Ym6/tiktok-logo-512.png',
+    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/logo/01JZ3RW989ZE3EXHZVG7BVQJ8Z.png',
     needsUserIdentifier: true,
     userIdentifierLabel: 'Username or Link',
   },

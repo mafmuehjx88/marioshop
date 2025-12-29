@@ -10,12 +10,14 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
-import { staticImages } from '@/lib/data';
 import { PlaceholderImage } from '@/lib/types';
 
 const carouselImages: (PlaceholderImage | undefined)[] = [
-    staticImages['carousel-1'],
-    staticImages['carousel-2'],
+    {
+        imageUrl: 'https://i.ibb.co/gbhjpnnk/IMG-20251115-092647-596.jpg',
+        description: 'Home screen banner',
+        imageHint: 'A promotional banner for the application'
+    }
 ]
 
 export default function ImageCarousel() {
