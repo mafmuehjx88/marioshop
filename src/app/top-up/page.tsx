@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -12,17 +12,19 @@ import { Copy, Loader2, Upload } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { generateOrderId } from '@/lib/utils';
 import { sendTopUpTelegramNotification } from '@/lib/actions';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 
 const paymentAccounts = [
   {
-    name: 'Aent Phone Khant',
-    phone: '09961034354',
+    name: 'Pyae sone Hein',
+    phone: '09769181524',
     type: 'KBZ Pay',
     logo: 'https://i.ibb.co/sv95LBKN/11f074fe04271ca1f562331d873344f8-1.jpg',
   },
   {
-    name: 'Eant Phone Khant',
-    phone: '09961034354',
+    name: 'Than Htay',
+    phone: '09769181524',
     type: 'Wave Pay',
     logo: 'https://i.ibb.co/7tdxdMP0/new355-ab76bb0483ac7c445251c650cc7c1227-1.jpg',
   },
@@ -30,6 +32,18 @@ const paymentAccounts = [
 
 const attentionText = `သတိပြုရန်- ငွေလွဲပြီးတာနဲ့ 20min အတွင်းပြေစာတင်ရန်/ပြေစာတစ်ခုကို နှစ်ခါမတင်ရန်/ပြေစာအတု နဲ့Scam မလုပ်ရပါဘူး။ အထက်ပါအချက်များကိုချိုးဖောက်ပါက ရာသက်ပန် Banပါမယ်။ငွေပြန်မအမ်းပါ။`;
 
+const sendUserNotification = async (userId: string, message: string) => {
+    try {
+        const notificationsColRef = collection(db, `users/${userId}/notifications`);
+        await addDoc(notificationsColRef, {
+            message,
+            isRead: false,
+            createdAt: serverTimestamp(),
+        });
+    } catch (error) {
+        console.error("Error sending user notification:", error);
+    }
+};
 
 export default function TopUpPage() {
   const { user, userProfile } = useAuth();
@@ -37,9 +51,8 @@ export default function TopUpPage() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [amount, setAmount] = useState('');
   const [screenshot, setScreenshot] = useState<File | null>(null);
-  const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null); // This will hold the base64 string
+  const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleCopy = (text: string) => {
@@ -56,7 +69,7 @@ export default function TopUpPage() {
       setScreenshot(file);
       const reader = new FileReader();
       reader.onloadend = () => {
-        setScreenshotPreview(reader.result as string); // Store base64 string
+        setScreenshotPreview(reader.result as string); 
       };
       reader.readAsDataURL(file);
     }
@@ -74,10 +87,10 @@ export default function TopUpPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || !userProfile || !screenshot || !amount) {
+    if (!user || !userProfile || !screenshot) {
       toast({
         title: 'Information Missing',
-        description: 'Please fill in the amount and upload a screenshot.',
+        description: 'Please upload a screenshot.',
         variant: 'destructive',
       });
       return;
@@ -94,11 +107,14 @@ export default function TopUpPage() {
 💰 New Top-Up Request!
 #${requestId}
 👤 User: ${userProfile.username}
-💵 Amount: ${amount} MMK
+💵 Amount: (See Screenshot)
 🕒 Time: ${new Date().toLocaleString('en-US', { timeZone: 'Asia/Yangon' })}
       `;
       
       await sendTopUpTelegramNotification({ caption, photoBase64 });
+      
+      const userMessage = `ငွေဖြည့်သွင်းအော်ဒါတင်ခြင်း အောင်မြင်ပါတယ် ။ ငွေဖြည့်သွင်းခြင်းလုပ်ငန်းစဉ်ကို မနက် 9နာရီမှ ည 10နာရီအတွင်း ငွေဖြည့်သွင်းပါက 3Mins မှ 15Mins အတွင်းသင့်အကောင့်ထဲရောက်လာမှာဖြစ်ပါတယ်ဗျ..\n\nDigital Services တွေဝယ်ယူပါက 3min ကနေ 12hrs အတွင်းတက်ပါလိမ့်မယ်။ ဝယ်ယူအားပေးမှုအတွက် အထူးကျေးဇူးတင်ပါတယ်ဗျ..`;
+      await sendUserNotification(user.uid, userMessage);
 
       toast({
         title: 'Request Submitted!',
@@ -122,7 +138,7 @@ export default function TopUpPage() {
     }
   };
 
-  const isFormComplete = amount && screenshot;
+  const isFormComplete = screenshot;
 
   return (
     <div className="space-y-6">
@@ -185,20 +201,6 @@ export default function TopUpPage() {
       </div>
       
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="amount">ငွေပမာဏ (MMK)</Label>
-          <Input
-            id="amount"
-            type="number"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            placeholder="လွှဲပြောင်းလိုက်သော ငွေပမာဏကိုထည့်ပါ"
-            required
-            disabled={isSubmitting}
-            className="bg-card"
-          />
-        </div>
-
         <div className="space-y-2">
           <Label htmlFor="screenshot">Payment Screenshot (ငွေလွှဲ Id ပါတဲ့ပုံ)</Label>
           <div

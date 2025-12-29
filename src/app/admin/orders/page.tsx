@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { collectionGroup, query, onSnapshot, doc, updateDoc, writeBatch, serverTimestamp, collection } from "firebase/firestore";
+import { collectionGroup, query, onSnapshot, doc, writeBatch, serverTimestamp, collection } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -88,9 +88,13 @@ export default function AdminOrdersPage() {
       });
 
       // 2. Create a notification for the user
+      const message = order.serverId
+        ? `မင်္ဂလာပါ ${order.username}, သင်ဝယ်ယူထားသော ${order.itemName} အား ${order.gameId} (${order.serverId}) သို့ ဖြည့်သွင်းပေးပြီးပါပြီ...`
+        : `မင်္ဂလာပါ ${order.username}, သင်ဝယ်ယူထားသော ${order.itemName} အား ${order.gameId} သို့ ဖြည့်သွင်းပေးပြီးပါပြီ...`;
+
       batch.set(notificationRef, {
         title: "Order Completed",
-        message: `Your order for ${order.itemName} (${order.price.toLocaleString()} Ks) has been successfully completed.`,
+        message,
         createdAt: serverTimestamp(),
         isRead: false,
         orderId: order.id,
@@ -181,7 +185,7 @@ export default function AdminOrdersPage() {
                     <TableCell className="p-2 font-medium">{order.username}</TableCell>
                     <TableCell className="p-2">
                         <div className="font-medium text-sm">{order.itemName}</div>
-                        <div className="text-xs text-muted-foreground">{order.price.toLocaleString()} Ks</div>
+                        <div className="text-xs text-muted-foreground">{order.gameId} ({order.serverId})</div>
                     </TableCell>
                     <TableCell className="p-2 text-xs text-muted-foreground">
                       {order.createdAt ? formatDistanceToNow(order.createdAt.toDate(), { addSuffix: true }) : 'N/A'}

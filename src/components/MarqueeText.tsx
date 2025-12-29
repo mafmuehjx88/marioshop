@@ -7,7 +7,7 @@ import { db } from '@/lib/firebase';
 import { MarqueeUI } from '@/components/ui/marquee';
 import { Megaphone } from 'lucide-react';
 
-const defaultMarqueeText = "နွေးထွေးစွာကြိုဆိုပါတယ်ရှင့်။ AT Game HUB မှ ဝန်ဆောင်မှုအပြည့်ဖြင့်စောင့်ကြိုနေပါတယ်။";
+const defaultMarqueeText = "Mario Game Shop တွင် ဝယ်ယူအားပေးသည့် Customersများအားလုံးကို ကျေးဇူးတင်ပါတယ် ခင်ဗျာ။";
 
 export default function MarqueeText() {
   const [marqueeText, setMarqueeText] = useState(defaultMarqueeText);

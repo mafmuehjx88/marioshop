@@ -10,7 +10,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/toaster";
 import { usePathname } from "next/navigation";
-import LoadingScreen from "@/components/layout/LoadingScreen";
 import { useState } from "react";
 import OfflineIndicator from "@/components/layout/OfflineIndicator";
 import WelcomePopup from "@/components/layout/WelcomePopup";
@@ -23,14 +22,9 @@ const poppins = Poppins({
 });
 
 function AppContent({ children }: { children: React.ReactNode }) {
-  const { loading, isOnline } = useAuth();
+  const { isOnline } = useAuth();
   
   const isAuthPage = usePathname() === '/login' || usePathname() === '/register';
-
-
-  if (loading) {
-    return <LoadingScreen />;
-  }
 
   return (
     <div

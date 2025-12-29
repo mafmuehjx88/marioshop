@@ -3,7 +3,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-// import Image from 'next/image'; // No longer using Next/Image
 import { useAuth } from '@/contexts/AuthContext';
 import ProductGrid from '@/components/ProductGrid';
 import {
@@ -22,7 +21,7 @@ import {
   writeBatch,
   increment,
   collection,
-  serverTimestamp,
+  serverTimestamp, addDoc,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { sendTelegramNotification, checkMlbbPlayerName, checkPubgPlayerName } from '@/lib/actions';
@@ -37,6 +36,19 @@ interface GameClientPageProps {
     game: Game;
     products: Product[];
 }
+
+const sendUserNotification = async (userId: string, message: string) => {
+    try {
+        const notificationsColRef = collection(db, `users/${userId}/notifications`);
+        await addDoc(notificationsColRef, {
+            message,
+            isRead: false,
+            createdAt: serverTimestamp(),
+        });
+    } catch (error) {
+        console.error("Error sending user notification:", error);
+    }
+};
 
 export default function GameClientPage({ game, products }: GameClientPageProps) {
   const router = useRouter();
@@ -63,7 +75,6 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
 
   const getPrice = useCallback((product: Product | null) => {
     if (!product) return 0;
-    // VIP users get vipPrice if it exists, otherwise they get the normal price
     if (isVip && product.vipPrice) {
       return product.vipPrice;
     }
@@ -85,7 +96,6 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
 
 
   useEffect(() => {
-    // Reset state when dialog closes or game changes
     if (!selectedProduct) {
         setUserGameId('');
         setUserServerId('');
@@ -95,7 +105,6 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
     }
   }, [selectedProduct]);
 
-  // Effect for checking Player name
   useEffect(() => {
     const checkPlayer = async () => {
       setIsCheckingPlayer(true);
@@ -185,10 +194,8 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
     const userDocRef = doc(db, 'users', user.uid);
     const orderId = generateOrderId();
     
-    // Create a batch write
     const batch = writeBatch(db);
 
-    // --- Order Creation ---
     const orderData = {
         id: orderId,
         userId: user.uid,
@@ -210,17 +217,17 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
     const orderRef = doc(db, `users/${user.uid}/orders`, orderId);
     batch.set(orderRef, orderData);
     
-    // --- Balance Deduction ---
     batch.update(userDocRef, { walletBalance: increment(-finalPrice) });
 
-    // --- Increment Total Order Stat ---
     const statsRef = doc(db, 'settings', 'stats');
     batch.set(statsRef, { totalOrders: increment(1) }, { merge: true });
 
     try {
         await batch.commit();
+        
+        const userMessage = `Order ${orderId} အားစတင်လုပ်ဆောင်နေပါပြီ`;
+        await sendUserNotification(user.uid, userMessage);
 
-        // --- Send notification ONLY after order is successfully created ---
         const identifierLabel = game.userIdentifierLabel || 'Game User ID';
         const notificationMessage = `
   New Order Received! ${userProfile.isVip ? '⭐ VIP' : ''}
@@ -242,7 +249,6 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
   `;
         await sendTelegramNotification(notificationMessage);
 
-        // --- Final Success Toast ---
         const isPremiumToast = game.id === 'telegram' && selectedProduct.category === 'Premium';
         const isSpecialDurationToast = game.id === 'tiktok' || 
                                (game.id === 'telegram' && (selectedProduct.category === 'Subscribers' || selectedProduct.category === 'Boost'));
@@ -264,12 +270,11 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
           });
         }
         
-        setSelectedProduct(null); // This will also trigger the useEffect to clear fields
+        setSelectedProduct(null);
 
     } catch (error: any) {
         console.error('Batch write (order, balance, stats) failed:', error);
 
-        // Emit a more detailed error for development if it's a permission issue
         if (error.code === 'permission-denied') {
             const permissionError = new FirestorePermissionError({
                 path: `users/${user.uid}/orders or settings/stats`,
@@ -285,8 +290,6 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
             'An error occurred. Your balance has NOT been charged. Please try again.',
             variant: 'destructive',
         });
-        
-        // No need to rollback as the batch failed and didn't commit.
 
     } finally {
         setIsPurchasing(false);
@@ -335,7 +338,6 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
         );
     }
 
-    // A more generic way to group products by category
     const productGroups: { [key: string]: Product[] } = {};
     products.forEach(p => {
         const category = p.category || 'general';

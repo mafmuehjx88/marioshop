@@ -27,6 +27,7 @@ import {
     Image as ImageIcon
 } from "lucide-react";
 import { cn } from '@/lib/utils';
+import NotificationBell from './NotificationBell';
 
 const adminNavItems = [
     { title: "All Orders", href: "/admin/orders", icon: ShoppingBag },
@@ -119,11 +120,10 @@ export default function Header() {
         { user && <UserSheet /> }
       </div>
       
-      <h1 className="text-xl font-bold text-white">Mario Game Shop</h1>
-
       {/* Right Section */}
       <div className="flex items-center gap-2">
         { user && isAdmin && <AdminSheet /> }
+        { user && <NotificationBell /> }
         { !user && <div className="w-10 h-10"></div> }
       </div>
     </header>

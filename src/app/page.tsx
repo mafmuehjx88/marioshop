@@ -80,14 +80,6 @@ export default function Home() {
              </Button>
         </div>
         
-        {/* Info Card */}
-        <Card className="bg-gradient-to-r from-blue-500 to-cyan-500">
-            <CardContent className="p-3 text-center text-primary-foreground">
-                <h3 className="text-base font-bold">AT Game Store</h3>
-                <p className="text-xs">ယုံကြည်စိတ်ချစွာဖြင့် 24/7 ဝန်ဆောင်မှု</p>
-            </CardContent>
-        </Card>
-
         {/* Image Carousel */}
         <ImageCarousel />
         

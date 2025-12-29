@@ -16,7 +16,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { doc, updateDoc, increment } from 'firebase/firestore';
+import { doc, updateDoc, increment, writeBatch, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Loader2, Star } from 'lucide-react';
 import { errorEmitter } from '@/firebase/error-emitter';
@@ -55,21 +55,43 @@ export default function UserTopUpRow({ user }: UserTopUpRowProps) {
     }
 
     setIsUpdating(true);
+    
+    const batch = writeBatch(db);
     const userDocRef = doc(db, 'users', user.uid);
+    const notificationRef = doc(collection(db, `users/${user.uid}/notifications`));
+    
     const fieldToUpdate = 'walletBalance';
     const finalAmount = actionType === 'add' ? adjustmentAmount : -adjustmentAmount;
 
     try {
-      await updateDoc(userDocRef, {
+      // 1. Update wallet balance
+      batch.update(userDocRef, {
         [fieldToUpdate]: increment(finalAmount),
       });
+
+      // 2. Create notification if it's a top-up
+      if (actionType === 'add') {
+          batch.set(notificationRef, {
+            title: 'Wallet Top-up Successful',
+            message: `မင်္ဂလာပါ ${user.username}, သင်ဝယ်ယူထားသော ငွေဖြည့်ပမာဏ ${adjustmentAmount.toLocaleString()} အား ဖြည့်သွင်းပေးပြီးပါပြီ...`,
+            createdAt: serverTimestamp(),
+            isRead: false,
+            type: 'TopUp',
+            amount: adjustmentAmount,
+        });
+      }
+
+      // 3. Commit the batch
+      await batch.commit();
 
       toast({
         title: 'Success!',
         description: `${actionType === 'add' ? 'Added' : 'Deducted'} ${adjustmentAmount.toLocaleString()} Ks ${actionType === 'add' ? 'to' : 'from'} ${user.username}'s balance.`,
       });
+      
       setIsDialogOpen(false);
       setAmount('');
+
     } catch (error: any) {
       console.error('Error updating wallet balance:', error);
       toast({
