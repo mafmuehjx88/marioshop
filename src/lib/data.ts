@@ -37,14 +37,14 @@ export const games: Game[] = [
   {
     id: 'telegram',
     name: 'Telegram',
-    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/logo/01JZ3RJE7RGAM58RVVTY8GVBFW.jpg',
+    image: 'https://i.ibb.co/2Z5z7s7/telegram-logo.png',
     needsUserIdentifier: true,
     userIdentifierLabel: 'Username or Link',
   },
     {
     id: 'tiktok',
     name: 'TikTok',
-    image: 'https://fls-a09dce4a-8b00-44f8-aa66-c91c285e16f1.laravel.cloud/logo/01JZ3RW989ZE3EXHZVG7BVQJ8Z.png',
+    image: 'https://i.ibb.co/bFqf2B2/tiktok-logo.png',
     needsUserIdentifier: true,
     userIdentifierLabel: 'Username or Link',
   },
