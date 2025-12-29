@@ -4,7 +4,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { staticImages } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/AuthContext';
 import { Bell, FileText, ShoppingBag, Wallet } from 'lucide-react';
@@ -15,19 +14,19 @@ const categoryCards = [
     {
         id: 'games',
         title: 'Game',
-        image: staticImages['category-game']?.imageUrl,
+        image: 'https://so.miniapp.zone/bot/games.jpg',
         href: '/games', // Updated link to the new games page
     },
     {
         id: 'other',
         title: 'Other',
-        image: staticImages['category-other']?.imageUrl,
+        image: 'https://so.miniapp.zone/bot/others.jpg',
         href: '/digital-product',
     },
     {
         id: 'news',
         title: 'ဂိမ်းသတင်း',
-        image: staticImages['category-news']?.imageUrl,
+        image: 'https://so.miniapp.zone/bot/gnews.jpg',
         href: '#', // Will be updated later
     }
 ]
