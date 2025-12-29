@@ -1,4 +1,4 @@
-# **App Name**: AT Game HUB
+# **App Name**: Mario Game Shop
 
 ## Core Features:
 
@@ -16,4 +16,4 @@
 - Font: 'Poppins' (sans-serif) for a geometric and contemporary feel across the entire application. Note: currently only Google Fonts are supported.
 - Mobile-first layout with a max-width of 768px for main content areas to ensure optimal viewing on smaller screens.
 - Fixed footer with Home, Orders, Wallet, and Profile navigation items for easy access.
-- Header with 'AT Game HUB' title on the left and user wallet balance on the right, providing quick access to essential information.
+- Header with 'Mario Game Shop' title on the left and user wallet balance on the right, providing quick access to essential information.

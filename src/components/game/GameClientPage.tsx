@@ -327,7 +327,7 @@ export default function GameClientPage({ game, products }: GameClientPageProps) 
             <div className="flex h-[40vh] flex-col items-center justify-center space-y-4 text-center text-white">
                 <ShoppingBag className="h-16 w-16 text-white/50" strokeWidth={1} />
                 <h2 className="text-xl font-bold">Coming Soon</h2>
-                <p className="text-white/80">There are no items available for this game yet.</p>
+                <p className="text-white">There are no items available for this game yet.</p>
                  <Button variant="outline" onClick={() => router.back()}>
                     Go Back
                 </Button>

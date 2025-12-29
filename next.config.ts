@@ -1,6 +1,5 @@
-import type {NextConfig} from 'next';
 
-const repoName = process.env.GITHUB_REPOSITORY ? process.env.GITHUB_REPOSITORY.split('/')[1] : '';
+import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   typescript: {
@@ -9,9 +8,6 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  // Configure basePath and assetPrefix for GitHub Pages
-  basePath: repoName ? `/${repoName}` : '',
-  assetPrefix: repoName ? `/${repoName}/` : '',
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -41,8 +37,20 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  // Re-enable static export for GitHub Pages build
-  output: 'export', 
+  async headers() {
+    return [
+      {
+        // Applies to all routes
+        source: "/:path*",
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value: "clipboard-write=(self)",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -25,7 +25,7 @@ Vercel is the creator of Next.js and provides the most seamless deployment exper
         # Make sure you are in your project's root directory
         git init -b main
         git add .
-        git commit -m "Initial commit of the AT Game HUB application"
+        git commit -m "Initial commit of the Mario Game Shop application"
         git remote add origin <YOUR_GITHUB_REPO_URL>
         git push -u origin main
         ```

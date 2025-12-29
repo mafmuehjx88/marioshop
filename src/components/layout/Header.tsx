@@ -119,7 +119,7 @@ export default function Header() {
         { user && <UserSheet /> }
       </div>
       
-      <h1 className="text-xl font-bold text-white">AT Game Store</h1>
+      <h1 className="text-xl font-bold text-white">Mario Game Shop</h1>
 
       {/* Right Section */}
       <div className="flex items-center gap-2">

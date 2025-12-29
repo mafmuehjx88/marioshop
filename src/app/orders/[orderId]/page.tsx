@@ -57,12 +57,31 @@ export default function OrderDetailsPage() {
     }
   }, [orderId, user, authLoading, router]);
 
-  const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    toast({
-      title: 'Code Copied!',
-      description: 'The code has been copied to your clipboard.',
-    });
+  const handleCopy = async (text: string) => {
+    try {
+      const clipboardPerm = await navigator.permissions.query({ name: 'clipboard-write' as PermissionName });
+      if (clipboardPerm.state === 'granted' || clipboardPerm.state === 'prompt') {
+        await navigator.clipboard.writeText(text);
+        toast({
+          title: 'Code Copied!',
+          description: 'The code has been copied to your clipboard.',
+        });
+      } else {
+        console.error('Clipboard permission denied.');
+        toast({
+          title: 'Copy Failed',
+          description: 'Could not copy to clipboard. Permission denied.',
+          variant: 'destructive',
+        });
+      }
+    } catch (error) {
+      console.error('Failed to copy to clipboard:', error);
+      toast({
+        title: 'Copy Failed',
+        description: 'Could not copy to clipboard. Please try again.',
+        variant: 'destructive',
+      });
+    }
   };
 
   if (loading || authLoading) {
